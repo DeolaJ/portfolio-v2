@@ -32,19 +32,14 @@ export default function Home({ notes, blogPosts, projects, talks }: HomeProps): 
           content="https://res.cloudinary.com/dzpntisxj/image/upload/v1619022408/portfolio/portfolio_zw5ozm.png"
         />
 
-        <meta name="twitter:site" content="Adeola J. Adeyemo" />
-
         <meta name="twitter:title" content="Adeola J. Adeyemo" />
         <meta name="twitter:description" content="Developer portfolio of Adeola Adeyemo" />
         <meta
           property="og:image"
           content="https://res.cloudinary.com/dzpntisxj/image/upload/v1619022408/portfolio/portfolio_zw5ozm.png"
         />
-        <meta property="og:site_name" content="Adeola J. Adeyemo" />
 
         <meta property="og:title" content="Adeola J. Adeyemo" />
-
-        <meta property="og:url" content="www.deolaj.com" />
 
         <meta property="og:description" content="Developer portfolio of Adeola Adeyemo" />
       </Head>

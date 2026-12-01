@@ -20,8 +20,8 @@ function NamingCeremony(): ReactElement {
 
         <meta property="og:title" content={SHARE_TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:url" content={NAMING_CEREMONY.pageUrl} />
-        <meta property="og:site_name" content="Adeola Adeyemo" />
+        <meta property="og:url" content={NAMING_CEREMONY.pageUrl} key="og:url" />
+        <meta property="og:site_name" content="Adeola Adeyemo" key="og:site_name" />
         <meta property="og:image" content={NAMING_CEREMONY.ogImageUrl} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />

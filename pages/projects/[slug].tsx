@@ -31,8 +31,9 @@ function ProjectPost({
         />
         <meta name="twitter:title" content={projectPost.fields.title} />
         <meta property="og:title" content={projectPost.fields.title} />
-        <meta name="twitter:site" content={projectPost.fields.title} />
-        <meta property="og:url" content={`www.deolaj.com/projects/${projectPost.fields.slug}`} />
+        <meta name="description" content={projectPost.fields.subtitle} />
+        <meta name="twitter:description" content={projectPost.fields.subtitle} />
+        <meta property="og:description" content={projectPost.fields.subtitle} />
         <meta property="twitter:image:src" content={projectPost.fields.imageLink} />
         <meta property="og:image" content={projectPost.fields.imageLink} />
       </Head>

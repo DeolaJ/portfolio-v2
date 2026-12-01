@@ -31,19 +31,14 @@ function ComicsTemplates({ comicsTemplates }: ComicsTemplatesProps): ReactElemen
           content="https://res.cloudinary.com/dzpntisxj/image/upload/ar_1:1,b_rgb:f7d3c8,c_fill,co_rgb:ffffff,g_auto,w_1000/v1618660362/digital-art/IMG_4589_g6a1tx.png"
         />
 
-        <meta name="twitter:site" content="Comics Templates | Balloon Comics" />
-
         <meta name="twitter:title" content="Comics Templates" />
         <meta name="twitter:description" content="Comics Templates | Balloon Comics" />
         <meta
           property="og:image"
           content="https://res.cloudinary.com/dzpntisxj/image/upload/ar_1:1,b_rgb:f7d3c8,c_fill,co_rgb:ffffff,g_auto,w_1000/v1618660362/digital-art/IMG_4589_g6a1tx.png"
         />
-        <meta property="og:site_name" content="Comics Templates | Balloon Comics" />
 
         <meta property="og:title" content="Comics Templates | Balloon Comics" />
-
-        <meta property="og:url" content="www.deolaj.com/comics-templates" />
 
         <meta property="og:description" content="Comics Templates | Balloon Comics" />
       </Head>

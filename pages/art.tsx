@@ -29,19 +29,14 @@ function Art({ artPosts }: ArtProps): ReactElement {
           content="https://res.cloudinary.com/dzpntisxj/image/upload/b_rgb:ffd6c1,c_fill,g_north_east,h_720,w_1280,x_0,y_0/v1618333836/digital-art/IMG_4579_oza4ew.png"
         />
 
-        <meta name="twitter:site" content="Art | Adeola J. Adeyemo" />
-
         <meta name="twitter:title" content="Art | Adeola J. Adeyemo" />
         <meta name="twitter:description" content="Art portfolio of Adeola Adeyemo" />
         <meta
           property="og:image"
           content="https://res.cloudinary.com/dzpntisxj/image/upload/b_rgb:ffd6c1,c_fill,g_north_east,h_720,w_1280,x_0,y_0/v1618333836/digital-art/IMG_4579_oza4ew.png"
         />
-        <meta property="og:site_name" content="Art | Adeola J. Adeyemo" />
 
         <meta property="og:title" content="Art | Adeola J. Adeyemo" />
-
-        <meta property="og:url" content="www.deolaj.com/art" />
 
         <meta property="og:description" content="Art portfolio of Adeola Adeyemo" />
       </Head>

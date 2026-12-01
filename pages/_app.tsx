@@ -11,8 +11,9 @@ import { SITE_NAME, SITE_URL, TWITTER_HANDLE } from '../src/constants/site';
 
 function MyApp({ Component, pageProps }: AppProps): ReactNode {
   const router = useRouter();
-  const path = router.asPath.split(/[?#]/)[0];
-  const pageUrl = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+  // The static build renders the home page with asPath "/index"
+  const path = router.asPath.split(/[?#]/)[0].replace(/\/index$/, '');
+  const pageUrl = path === '/' || path === '' ? SITE_URL : `${SITE_URL}${path}`;
 
   useEffect(() => {
     const handleRouteChange = (url: URL) => {

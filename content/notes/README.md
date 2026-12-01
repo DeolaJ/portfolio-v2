@@ -39,9 +39,9 @@ only I can fill in.
 | Frontmatter                               | Contentful field            | Notes                                                                                    |
 | ----------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------- |
 | `title`                                   | `title`                     | Rendered as the page heading, `<title>` and `og:title`                                   |
-| `subtitle`                                | `subtitle`                  | Also used as `og:description` and `twitter:description`                                  |
+| `subtitle`                                | `subtitle`                  | Also the page's meta description, `og:description` and `twitter:description`             |
 | `slug`                                    | `slug`                      | Route is `/notes/<slug>`; must be unique                                                 |
-| `tags`                                    | `tags`                      | Array of short text. Added to the page's `keywords` meta                                 |
+| `tags`                                    | `tags`                      | Array of short text. The page's `keywords` meta                                          |
 | `author`                                  | `author`                    | Always `Adeola Adeyemo`                                                                  |
 | `backdropColor`                           | `backdropColor`             | Header colour behind the hero image                                                      |
 | `imageLink`                               | `imageLink`                 | **Empty, needs a hero image** (Cloudinary URL, used as header background and `og:image`) |
@@ -94,13 +94,8 @@ platform's canonical URL to the note's `canonicalUrl`: dev.to and Hashnode have 
 field, Medium has "Import a story" which sets it automatically. LinkedIn Articles have no canonical
 field, so post a short version with a link instead of the full text.
 
-## Known gaps on the site (not part of this change)
+## Site meta tags
 
-These affect how well the notes rank and share. Fix them in a separate change before or alongside
-the first publish:
-
-- No `<meta name="description">` on note pages. `metaDescription` is ready for it.
-- No `<link rel="canonical">`. `canonicalUrl` is ready for it.
-- `og:url` is `www.deolaj.com/...` without `https://`, and the sitemap uses `https://deolaj.com`.
-- The note `keywords` meta starts with a fixed list ("frontend engineer", "lagos", ...) that no
-  longer describes these notes.
+Note pages take their meta description from `subtitle`, keywords from `tags`, and get a canonical
+URL and `og:type` `article` automatically (see #39). `metaDescription` and `canonicalUrl` in the
+frontmatter are for cross-posting platforms; the site doesn't read them.

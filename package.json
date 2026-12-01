@@ -2,6 +2,7 @@
   "name": "portfolio-v2",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -57,5 +58,15 @@
     "eslint-plugin-standard": "^5.0.0",
     "prettier": "^2.2.1",
     "typescript": "^4.2.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp"
+    ],
+    "ignoredBuiltDependencies": [
+      "core-js-pure",
+      "keccak",
+      "secp256k1"
+    ]
   }
 }

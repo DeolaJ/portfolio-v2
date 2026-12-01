@@ -50,14 +50,15 @@ only I can fill in.
 
 The other frontmatter keys are publishing context, not Contentful fields: `status`, `publishOrder`,
 `series`, `readingTimeMinutes`, `summary`, `metaDescription`, `primaryKeyword`, `keywords`,
-`audience`, `context`, `canonicalUrl`, `crossPost`, `relatedNotes`, `reviewChecklist`. Use them for
-social posts, cross-posting and the review. Do not add fields to the `notes` content model without
-asking me first.
+`socialHashtags`, `audience`, `context`, `canonicalUrl`, `crossPost`, `relatedNotes`,
+`reviewChecklist`. Use them for social posts, cross-posting and the review (`socialHashtags` are
+for LinkedIn, Substack and dev.to posts, not the site). Do not add fields to the `notes` content
+model without asking me first.
 
 ## Importing
 
-1. Read every file with a YAML frontmatter parser (for example `gray-matter`). The body is the
-   content after the frontmatter, trimmed.
+1. Read every `*.md` file except this README with a YAML frontmatter parser (for example
+   `gray-matter`). The body is the content after the frontmatter, trimmed.
 2. Use the Contentful Management API with a management token and the space from
    `CONTENTFUL_SPACE_ID` (environment `master`, locale as configured in the space, usually `en-US`).
    The Delivery token in `.sample-env` is read-only and cannot create entries.

@@ -10,13 +10,14 @@ This project was bootstrapped with [`create-next-app`](https://github.com/vercel
 
     git clone https://github.com/deolaj/portfolio-v2.git
     cd portfolio-v2
-    yarn install
+    corepack enable
+    pnpm install
 
 ### Development
 
 To run the local server,
 
-    yarn start
+    pnpm dev
 
 The `prettier`, and `eslint` libraries are used for formating and error checking. Install their corresponding vscode extensions to use with VSCode.
 
@@ -26,7 +27,7 @@ Using the `.sample-env` as a reference, create a local `env` file with your Cont
 
 To generate build files for production,
 
-    yarn build
+    pnpm build
 
 ### Test
 

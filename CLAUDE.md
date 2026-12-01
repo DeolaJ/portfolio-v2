@@ -13,14 +13,15 @@ page motion, three.js + GSAP for the 3D reveal on celebration pages.
 ## Commands
 
 ```bash
-yarn dev      # local server
-yarn build    # production build; also runs ESLint and regenerates public/sitemap.xml
-yarn format   # Prettier over the repo
-npx eslint pages src --ext .ts,.tsx
-npx tsc --noEmit -p .
+pnpm install  # pnpm version is pinned in package.json (packageManager); run `corepack enable` once
+pnpm dev      # local server
+pnpm build    # production build; also runs ESLint and regenerates public/sitemap.xml
+pnpm format   # Prettier over the repo
+pnpm exec eslint pages src --ext .ts,.tsx
+pnpm exec tsc --noEmit -p .
 ```
 
-`yarn build` needs `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN` (see `.sample-env`).
+`pnpm build` needs `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN` (see `.sample-env`).
 Without them it compiles, then stops at "Collecting page data". That's expected locally.
 
 ## Layout
@@ -72,7 +73,7 @@ A page file in `pages/` sets the `<Head>` and renders a body component from
 - Search before creating a file, component or hook; reuse what's in `src/components/partials`,
   `src/hooks` and `src/utils`.
 - Formatting: `.prettierrc` uses `bracketSameLine` (JSX `>` stays on the last prop line).
-  ESLint enforces Prettier during `yarn build`, so a formatting error fails the deploy.
+  ESLint enforces Prettier during `pnpm build`, so a formatting error fails the deploy.
 - three.js is pinned to `0.183.0`. Newer releases use ES2022 class static blocks, which
   Next 12's Terser can't minify. Don't bump it without upgrading Next.
 - Framer Motion variants use the labels `initial` / `animate` (set by `Layout`).
@@ -85,3 +86,5 @@ A page file in `pages/` sets the `<Head>` and renders a body component from
 - Ask for the branch name prefix before the first commit of a conversation. A pre-assigned
   branch name is not an answer.
 - `develop` is the working branch.
+- pnpm only: don't add a `yarn.lock` or `package-lock.json`. Packages allowed to run install scripts
+  are listed in `pnpm.onlyBuiltDependencies` in `package.json` (only `sharp`, for its native binary).

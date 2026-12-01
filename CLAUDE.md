@@ -86,5 +86,6 @@ A page file in `pages/` sets the `<Head>` and renders a body component from
 - Ask for the branch name prefix before the first commit of a conversation. A pre-assigned
   branch name is not an answer.
 - `develop` is the working branch.
-- pnpm only: don't add a `yarn.lock` or `package-lock.json`. Packages allowed to run install scripts
-  are listed in `pnpm.onlyBuiltDependencies` in `package.json` (only `sharp`, for its native binary).
+- pnpm only: don't add a `yarn.lock` or `package-lock.json`. No dependency runs an install script
+  (`pnpm.ignoredBuiltDependencies`). `sharp` 0.30's script downloads from GitHub and breaks Vercel
+  builds when that fails; Vercel optimizes images itself, and `next start` falls back to Squoosh.

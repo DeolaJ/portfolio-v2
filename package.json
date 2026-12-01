@@ -60,6 +60,9 @@
     "typescript": "^4.2.4"
   },
   "pnpm": {
+    "overrides": {
+      "ethereumjs-abi": "0.6.8"
+    },
     "onlyBuiltDependencies": [
       "sharp"
     ],

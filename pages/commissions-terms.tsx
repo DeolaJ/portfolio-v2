@@ -28,11 +28,6 @@ function CommissionTerms(): ReactElement {
           content="https://res.cloudinary.com/dzpntisxj/image/upload/b_rgb:ffd6c1,c_fill,g_north_east,h_720,w_1280,x_0,y_0/v1618333836/digital-art/IMG_4579_oza4ew.png"
         />
 
-        <meta
-          name="twitter:site"
-          content="Terms and Conditions for art commissions concerning personal use"
-        />
-
         <meta name="twitter:title" content="Commission | Terms and Conditions" />
         <meta
           name="twitter:description"
@@ -42,11 +37,8 @@ function CommissionTerms(): ReactElement {
           property="og:image"
           content="https://res.cloudinary.com/dzpntisxj/image/upload/b_rgb:ffd6c1,c_fill,g_north_east,h_720,w_1280,x_0,y_0/v1618333836/digital-art/IMG_4579_oza4ew.png"
         />
-        <meta property="og:site_name" content="Commission | Terms and Conditions" />
 
         <meta property="og:title" content="Commission | Terms and Conditions" />
-
-        <meta property="og:url" content="www.deolaj.com/commissions-terms-and-conditions" />
 
         <meta
           property="og:description"

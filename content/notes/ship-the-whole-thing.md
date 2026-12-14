@@ -1,6 +1,6 @@
 ---
 title: How I decide a feature is done
-subtitle: A save button in epilot’s Journey Builder changed what I look for after a release.
+subtitle: Nine habits I picked up building, releasing and supporting features at epilot.
 slug: ship-the-whole-thing
 publishedAt: '2026-11-14'
 author: Adeola Adeyemo
@@ -18,15 +18,15 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-One of the more useful pieces of feedback I've had on a feature was that someone needed to save their work and my feature was in the way. I had been working on checks for epilot's Journey Builder. The whole idea was to help people spot mistakes before a customer got stuck. On this occasion the person who got stuck was the one I was trying to help. 😅
+I once helped ship a check in epilot's Journey Builder that did such a good job of spotting a problem that someone couldn't save their work. 😅 They'd opened a live form to make an edit. The trouble started when our new check decided the form they'd been using all along was too risky to save.
 
-A Journey is a flow an energy supplier can build for its customers, like submitting a meter reading. The person building it can put a submit button on more than one path. We spotted a configuration where more than one submit could be reached and treated it as an error. From the builder's point of view, they had opened a working Journey to edit something and suddenly couldn't save.
+A Journey is a flow an energy supplier builds for its customers, like submitting a meter reading. The author can put a submit button on more than one path. Our check noticed that two buttons could be reached. That was worth pointing out, but we had no way of knowing which button, if either, the author wanted to remove.
 
 We changed that check to a warning. The interesting bit for me was that the code had found exactly what we asked it to find. I had more work to do on the question we asked afterwards. Did finding this give us enough information to stop someone?
 
-It made me think about what I actually mean when I say I own a feature. I can't promise to predict every way somebody will use it. I can stay around long enough to notice when our choices make their work harder, and be the person who gets the right people together to change it. These are nine habits I've picked up at epilot, mostly by getting one of them wrong first.
+I think about that customer when I decide whether my part of a feature is done. The check worked, the message appeared, and they were still sitting there unable to save. Over time I've picked up a few habits for catching that gap earlier. Here are nine I use in my work at epilot.
 
-## Follow the work across teams
+## Follow the feature across teams
 
 When we added sign-in partway through a public Journey, the interesting decisions sat between the form, the site hosting it and the portal somebody signs in to. I wrote down one person's trip through all three and asked the engineers who knew those systems to check it. That gave me somewhere to take the work when it crossed a team boundary. An engineer could correct my understanding of their part without having to adopt the entire feature.
 
@@ -40,7 +40,7 @@ For a larger change I try to do this while there are still several options on th
 
 A Journey can be edited through the builder or saved through the API. Putting all our checks in a React component would have helped the person with the editor open and left another caller free to save the same broken reference. We shared the checks, then let the interface decide which findings to show an author. I like a fix where the next integration gets the benefit without having to know the history of the original ticket.
 
-## Keep the words that came before the workaround
+## Keep the original request
 
 When someone asks me for a CSS selector, I can usually give them one. I also write down what they wanted to change. A handful of different snippets can be the same request in disguise. Once we saw people repeatedly asking about input appearance, focus colours and button states, we had much better candidates for design settings. The best outcome for a colleague who just wants a filled input is being able to choose one the next time without asking me.
 
@@ -54,13 +54,13 @@ I like to pick an existing setup and try the change there. A brand-new Journey i
 
 For changes that write to saved content, I go one step further. Open that older Journey, edit it using the new feature, turn the feature off and open the result again. Can the old version still read the work the customer did five minutes ago? I want to know that before asking the next group of customers to try it.
 
-## Send some context back to the people who gave it to you
+## Go back to the colleague who raised it
 
-For a colleague in Customer Success, a paragraph explaining when a warning appears and what to do about it can be worth more than the release announcement. Writing that paragraph also makes me try the instructions myself. If I can't get back to the right field from the warning, I usually find another small piece of engineering to do.
+For a colleague in Customer Success, the useful part of a release note is often one paragraph. When will a customer see the warning and how do they get back to the field? I try the steps as I write them. If I have to hunt for the field myself, I can still fix the link before someone has to talk a customer through it.
 
 The exchange works particularly well for me as a remote engineer. A colleague who heard the original request can tell me where my example differs from the customer's setup. If I can, I give them a way to try that exact setup and tell me what happens. It beats asking whether the feature “looks good”.
 
-## Test the less comfortable route
+## Make a mistake in the form
 
 I like to try a form once with a keyboard and get something wrong on purpose. Where does focus go? Does the error tell me what to change? A missing accessible name in a shared component deserves a test there. Getting back to the right field after submitting a whole form deserves a test in the form. Which layer should own the fix becomes much easier to answer once I've tried the task as the person who has to recover from the mistake.
 
@@ -68,4 +68,4 @@ I like to try a form once with a keyboard and get something wrong on purpose. Wh
 
 A coding agent can trace a path across an unfamiliar service for me, draft a test or help turn a set of design references into useful CSS. I still need to know which selector we promise to support and whether the test covers a customer opening an old configuration. I'll often try a case I never included in the prompt. It's a good way to discover whether I understand the change well enough to put my name on it.
 
-I enjoy the part of frontend work where I can see a change immediately. That's partly why I got into it. What has changed over time is how long I stay interested after that first working version. These days I want to know whether the person who opened the builder got to finish what they came for.
+The question I come back to is quite ordinary. Can the person who asked for this now do the thing they came to do? For the customer at the beginning of this note, the answer only became yes when we let them save the form. That's the point I'd call the feature done.

@@ -1,5 +1,5 @@
 ---
-title: The field name I should never have used as an ID
+title: Why we switched to IDs for form prefills
 subtitle: How we let people rename a Journey block without breaking the website that prefills it.
 slug: never-key-on-a-label
 publishedAt: '2026-12-01'
@@ -17,7 +17,7 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-Consider a supplier's website that collects your address and passes it into an epilot Journey. You see the address already filled in and carry on. Later, someone tidies up the form and renames the block from “Address” to “Delivery address”. It still looks right in preview. The next person to visit the website has to type their address twice.
+One of our customers renamed a block in Journey Builder. The form still opened, the address fields were still there, but the website stopped prefilling them. I can understand why nobody expected that. When I change the label on a form, I don't usually go looking for a matching bit of JavaScript on somebody else's website.
 
 The older way of prefilling a Journey used a block name inside a list ordered by step. Changing either one could disconnect the website from the field. The author of the form had done an entirely reasonable bit of editing. There was no reason for them to know an agency had used that wording in a snippet on another website.
 
@@ -36,11 +36,11 @@ const legacyOptions = {
 
 Read it first as the developer doing the installation. You can see the city, the contact fields and a familiar label. Now read it as the person who owns the Journey, three months later. There's nothing in the builder telling you that an empty object on an agency's website is waiting for you to keep the first step in exactly the same place. If you move the address earlier so people can check service availability sooner, the website still sends the old list.
 
-The failure is remarkably polite. The form can still open, show the right address field and accept a value. The person most likely to notice is the household that has just entered its address on the preceding page. It's a good example of why “the embed loaded” is a weak test for an integration.
+It was particularly easy for us to miss because a customer could still complete the form. They just had to enter the address a second time. To catch that, you need to start where the customer started, on the page that already asked for their address. Opening the Journey in isolation skips the part that broke.
 
 ## An idea I changed my mind about
 
-When I wrote the proposal, I didn't particularly want developers copying long IDs into their code. My first idea was to let the Journey author give a block a readable integration name. That sounded nicer until I considered the work I was handing to the person building the form. They'd have another name to choose, another name to keep unique and another rename decision to understand.
+I actually argued against using the block IDs at first. I proposed giving each block a readable integration name like `deliveryAddress`. It looked lovely in the example code. Then we worked through the setup for the person building the form. They'd have a label to choose, a second name to keep unique, and a decision to make about both whenever they renamed the field. I was asking quite a lot of them to save a developer from looking at a UUID.
 
 The blocks already had IDs. What if we made it unnecessary to type them? We used stable block IDs and added a tool to Journey Builder that lets someone select the block, enter a sample value and copy the options. Here's the shape the website gets, with an illustrative address block ID.
 
@@ -76,12 +76,12 @@ The distinction matters for read-only fields as well. Suppose the website sends 
 
 For that setup I'd list three expectations alongside the example before making the change. The city appears under the correct address, that particular field is read-only and any other address on the form is still editable. Now a rename, a move and a duplicate are three useful tests with different outcomes. A rename should carry both settings with it. A move shouldn't change which address they belong to. A freshly duplicated address should have its own ID. That last check is a good way of discovering whether a convenient copy operation has accidentally created two targets for one piece of external data.
 
-## Try the edit the other person will make
+## What we missed in the first tests
 
-We kept the older form of data injection working for existing embeds. For the new one, a useful acceptance test is to prefill the address, rename the block, move it, and open the _same_ embed again. It's a small sequence, but it tests the promise the agency and the Journey author are both relying on.
+We added end-to-end tests on pages using both kinds of embed, the iframe and the web component. The first sequence I'd recommend copying is to prefill an address, rename the block, move it and open the very same embed again. Keep the website's snippet unchanged. That's what the agency that installed it will do when someone at the supplier edits the form.
 
-Two more cases are worth trying if you maintain something like this. Let the host remove the embedded form and insert it again. Does the first step still have the prefills when it next renders? Then try starting on a later step when routing depends on a value from an earlier one. A correctly shaped payload can still give the wrong experience if the relevant logic never ran.
+Two bugs we fixed after launch taught me to try a little more than that. When the host page removed a Journey and inserted it again, the first step could lose its initial values. In another case the host opened a later step directly. The data was there, but the logic on an earlier step hadn't run, so an availability check could send someone down the wrong route.
 
-I like running those checks on both the iframe embed and the web component. The host pages differ, but an agency choosing between them should be able to rely on the same address showing up in the same place. That was the actual promise behind the move to IDs. A passing assertion about the shape of the options only covers the first half of it.
+For the first case, check the address again after the form has been put back on the page. For the second, try a postcode outside the service area and check which step actually opens. Both bugs could get past a test that only compared the options passed into the SDK. That took me back to the customer who renamed the field. They didn't care whether our options were well formed. They could see the address was missing.
 
-I still like readable integration code. In this case putting the readable names in the builder gives the person doing the setup a better experience, while the ID does its quiet job on the website. The [Journey Embed SDK guide](https://docs.epilot.io/docs/journeys/sdk/) has the full configuration and shows where to generate it.
+I still like being able to read an integration at a glance. Now the builder shows the name an author recognises and generates the ID the website needs. If you're setting up a Journey yourself, the [SDK guide](https://docs.epilot.io/docs/journeys/sdk/) shows where to copy the options.

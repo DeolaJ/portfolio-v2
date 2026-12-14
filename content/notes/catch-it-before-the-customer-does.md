@@ -17,19 +17,19 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-Suppose you remove a question from a form. Somewhere three steps later, a rule still uses the answer to that question. It's easy to do when you're making a quick edit, especially if somebody else built the original form. You can read the whole thing in preview and never realise that one route through it no longer works.
+In epilot's Journey Builder, you can delete a question from a form and leave a rule three steps later still looking for its answer. Both steps can look fine in preview. It's the person who happens to take that particular route through the form who discovers the problem.
 
-I worked on a panel in epilot's Journey Builder for exactly this kind of problem. The people using it might work in sales or operations at an energy supplier. Giving them the name of the rule that failed would make life easier for _me_. They need to know what their customer will see and where to go to fix it.
+We already had checks for some of these cases. I worked on bringing them into the builder so the person editing the Journey could fix it there. This changed how I wrote the messages. A rule name means something to me because I've seen the code. Someone at a utility trying to publish a form needs to know which question to open and what they can do when they get there.
 
 ## Writing the message helped me design the check
 
-I like to write an example message before I implement a validator. For the case above, I might write: “The heating question was removed. The rule on the next step still uses its answer. Choose a different question or remove the rule.” That's illustrative wording, but writing it makes three requirements obvious. We need to know what went missing, locate the thing that uses it and give the author a way back to that exact place.
+I find it easier to design a check once I've written the message I'd want to receive. Here's an example for the deleted question. “The rule on the next step still uses the heating question you removed. Choose another question or remove the rule.” To show anything that useful, the check needs to identify both the missing question and the rule that's still looking for it. The builder also needs somewhere to take the author when they click.
 
 Some of these failures are hard to spot even when you know what you're looking for. A field is still marked as required, but there's no longer a block on the page that can collect it. A condition reads a campaign value that another author deleted. A meter-number field refers to a validation rule that no longer exists. In each case the form can look quite ordinary until somebody takes the particular route that depends on it.
 
 Our engineering checks already recognised some inconsistent configurations. The useful change was getting that knowledge to the person editing the Journey early enough for them to act. I didn't want to show every internal finding. If an author can't tell what to change and we can't give them somewhere to go, displaying a warning just gives them a new thing to worry about.
 
-We also had more than one way to change a Journey. A check written only for the builder would give a different answer for configuration changed through the API. We shared the checking logic so we could give both callers the same finding. The UI could then do the part it was good at, like taking the author to the right step.
+People can save a Journey through the editor or through the API. We put the checking logic in a shared package. The builder runs it while you edit, and the API runs it on save. The same missing reference produces the same finding either way. Only the builder has to decide where to take someone when they click it.
 
 ## One check that both callers can use
 
@@ -51,7 +51,7 @@ The block ID is important. It lets the builder take the author straight to the r
 
 There's a small testing benefit too. I can give the check a Journey with two blocks, one pointing to an existing rule and one pointing to a missing rule. I expect a single finding against the second block. Then I can test what the author sees separately. A wording change in the panel shouldn't require rewriting the check, and a new way to save configuration should get the same answer.
 
-## When I'd offer a fix
+## Which repairs belong on a button?
 
 If a block still holds a reference to a validation rule that no longer exists, we can explain precisely what removing the dead reference will change. That's a reasonable candidate for a one-click repair. If two possible routes lead to a submit button, I can't tell which route the author intended to keep. Offering to repair that would be a fairly confident way to delete somebody's work!
 
@@ -67,6 +67,6 @@ We originally treated a route that could reach more than one submit button as a 
 
 I think about that case whenever someone proposes tightening validation on existing content. I'd want to open an older Journey, change nothing except the wording on one field and try saving. If the new validator refuses, have we identified something that really makes the Journey unusable? Can the author see the problem and resolve it from this screen? And what will happen to the unrelated work they were trying to do?
 
-The next thing I'd watch is what people do with the panel after the first week. Colleagues who work with customers helped us identify a noisy check, and we removed it. It was detecting what it had been written to detect. That didn't make it worth showing every time. I'd much rather someone pay attention to three specific findings than learn to close a panel containing twelve.
+One other check brought in more noise than help. Colleagues who worked directly with customers told us about it and we removed it. The code had been detecting exactly what we'd asked it to detect. The trouble was that knowing about it didn't give the person editing the form anything useful to do.
 
-If you have a panel like this in your product, try opening it with someone who didn't write the checks. Give them a form to repair and sit on your hands for a minute. The moment you feel the urge to explain a warning is usually the moment you've found your next edit.
+These days I write three lines when proposing a check. What will the customer experience if the author leaves this alone? Which edit can we make safely on their behalf? Can they still save their work? For the two-submit-button case my answers are different on each line. I wish I'd written them out the first time.

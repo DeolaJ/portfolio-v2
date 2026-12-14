@@ -21,15 +21,15 @@ I started learning to code in 2015 because some friends and I wanted to build a 
 
 I still draw, and I still enjoy that moment when something I've been picturing finally looks right in the browser. So when people ask how I moved into product engineering, it feels a little strange to talk about leaving frontend. That part of the work is very much alive for me.
 
-## The question got bigger
+## My first few years in frontend
+
+I did a four-month remote internship starting in January 2017. I started working professionally in November 2018. In my first frontend role I was responsible for both the interface design and the implementation, which was exciting and, honestly, a lot to take in. Talking to other developers helped. So did mentoring people who were just starting out, because I'd have to go back and understand something well enough to explain it.
 
 At Formplus, working on a PDF builder meant thinking about two people. One person arranged the fields, and somebody else had to fill in the document they produced. I keep meeting versions of those two people. At epilot, an energy supplier builds a Journey and a household uses it to do something like report a meter reading. A pleasant editor is only half the experience.
 
-A four-month remote internship in 2017 gave me an early opportunity to work with other people on software. By the time I started working professionally in November 2018, I was interested in all the details that make an interface feel like someone cared about it. I still am. A date picker that gives you back your place after you close it is a small detail until you're the person trying to complete a long form with a keyboard.
+Some of my first changes at epilot were to a paragraph block that needed a two-column list, the way nested lists rendered and a shared Chip component. I enjoyed them for much the same reason I enjoyed CSS when I started. I could open the browser and see what I'd done. The difference was that someone at a utility would put their own content into those components long after I finished working on them.
 
-At epilot I worked on things like rendering nested lists correctly, giving a paragraph block a two-column layout and adding a shared Chip component. Those were enjoyable changes because I could see them immediately. They were also a good introduction to a product where somebody else configures the interface before a customer ever sees it. A list that looks tidy with my three example items has to survive somebody else's much longer copy.
-
-Some of my early work on Journeys was about how lists and shared components rendered. Later I worked on validation rules. A new input in the editor was a small part of what that feature needed. Someone had to decide how to describe a rule, where to save it, how to reuse it and what to do if an author tried to remove one that another form still needed. I took on the API and the rule-management interface and worked with colleagues on the pieces that connected them.
+Later I worked on validation rules for those forms. Someone had to decide how a supplier would describe a rule, where we would save it and what should happen when a second form started using it. I built the API and the rule-management interface. A teammate worked on the condition format and on tracking where a rule was used. Between us we had to make sure the editor could tell someone what they'd affect before they changed a shared rule.
 
 I didn't wake up one morning with a different set of skills. I had a feature I wanted to see through and a good reason to learn enough about the next layer to make a decision there. Sometimes that meant asking a teammate who understood a service better than I did to read my proposal before I wrote any code.
 
@@ -41,7 +41,7 @@ Working in other teams' services took some getting used to. The most productive 
 
 The on-call rotation taught me another part of the job. A customer once saw an error in the UI creating a Journey from a blueprint. The problem came down to the organisation having no default design. The fact that the error appeared next to a button told me where the person had noticed it, and very little about where the fix belonged. I wrote [a separate note about following that request](/notes/notes-from-the-on-call-rotation).
 
-## If you're curious about doing more of this
+## Where to start if you work in frontend
 
 A nice place to start is a feature you already know well. Follow a value from the field where someone types it to the place it's used. If it comes back in an error message, try correcting it as the person who entered it. Then find someone who has helped a customer through that same task and ask which part you missed.
 
@@ -51,6 +51,6 @@ One habit I'd borrow much earlier is writing the short customer-facing explanati
 
 I also ask different questions about a pull request now. Passing tests can tell me I've implemented the behaviour we specified. They won't tell me whether an agency can find the new SDK option, or whether the colleague who raised the original issue knows it's ready to try. I like having a hand in that last part. It sometimes turns up the most interesting bit of work in the whole feature.
 
-The exercise works in the other direction too. These days I can spend quite a bit of time in a design document or a backend service. Going back to the form and trying the experience with a keyboard keeps me honest about what all that work buys the person using it.
+I still make a point of going back to the browser, even on work that keeps me in a design document or backend service for several days. Take a field with a new validation rule. Reading the saved rule tells me what the system accepted. Trying the form with a keyboard tells me whether the person who entered a wrong value can work out what to do next. I want to know both.
 
-I'm happy calling myself a product engineer with a love for the frontend. The strongest reason I have for owning more of the system is still that original one. I want the thing someone ends up using to turn out well.
+I'm comfortable calling myself a product engineer now. I also still draw, fuss over spacing and enjoy getting an interaction to feel right. Owning more of the work means I get to follow that interaction all the way to the person using it. For me, that's a good reason to keep learning.

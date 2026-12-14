@@ -22,7 +22,7 @@ Changing a question from “How do you heat your home?” to “What heating do 
 
 Those rules decide things people care about. Someone asking for a heat pump might see a different set of questions from someone registering a gas connection. A new rule editor would be a nice improvement for the person building that form. Changing where their existing customers ended up would be quite a surprise.
 
-The older engine stored conditions as strings and evaluated them inside React hooks. That made perfect sense from the viewpoint of rendering a form. It was less convenient when I wanted to answer a small question like “Will this rule still match if I move the heating block?” I needed quite a bit of surrounding application behaviour to test a decision that was, at heart, a function of a rule and a set of answers.
+The old engine stored conditions as strings and evaluated them in React hooks. To investigate something as small as moving the heating question, I had to bring up quite a bit of the form. What I wanted to do was give the engine a rule and a set of answers, then see which block it chose to show. That's a much smaller thing to test.
 
 Here's a sketch of the change in representation. The first condition uses a name and a position. The newer example can use stable IDs and combine conditions explicitly. The example is shortened to show the difference.
 
@@ -52,11 +52,11 @@ A small example made the round trip easier to discuss. Suppose a team opens a Jo
 
 We started with internal configurations, then widened the rollout as we got more examples of how existing Journeys behaved. That sequence gave QA time to try edits as well as submissions. I wanted evidence about the bit we were about to expose next. A brand-new Journey with a single condition tells me very little about a template someone has been duplicating and adapting for years.
 
-## The cases I would test again
+## Auditing existing Journeys
 
-I would start with an old Journey and duplicate a block that has a rule. Does the copy point to its own question or to the original one? Then I'd delete a question that another step reads, and go back and change an answer after a step has been skipped. These edits reveal assumptions that are hard to see in a test where the author creates the perfect rule on the first try.
+Duplicating a question shows why the builder needed work too. Some rules on a copy should point to the new question. Other rules elsewhere in the Journey should keep pointing to the original. Deleting a question has a different consequence again. We had to account for those references when the author made the edit, otherwise a rule could look fine right up until somebody took the affected route.
 
-Before migrating stored configurations we also looked through existing templates for references that no longer made sense. That gave us examples to work through with QA, including setups that had worked because the old engine was unusually forgiving.
+Before we migrated the saved rules, I ran scripts over our blueprints, the templates people use to start new Journeys. I was looking for things like rules that still referred to a deleted block or relied on a step that could be skipped. That gave QA actual configurations to try against both engines, including combinations I'd never have thought to write as a test fixture.
 
 There was another uncomfortable category in that audit. A rule could be technically wrong and still produce a result a customer depended on. If the old engine quietly ignored a missing question, an author might have built the next step around the route that happened to run. Fixing the evaluation could now send households somewhere new. From the author's perspective their form changed overnight and they didn't touch it.
 
@@ -66,6 +66,6 @@ I try to take one of those configurations and write down two things separately. 
 
 A builder can offer sensible comparisons for a number once it knows both the type and the operator. Someone working on a grid-connection form can express a combination of answers instead of chaining a string of intermediate conditions and remembering which order they're evaluated in. We could also show relationships in a map and give authors a drawer for working on rules together. Those editor changes were easier to justify once we could trust how existing rules behaved.
 
-My favourite outcome is a rather unglamorous one. A teammate can now take a tricky condition out of a large Journey, put the answers next to it in a small test and understand why it matched. That's valuable when introducing a new operator. It's just as valuable on call, when somebody says that one version of the form led them to a different step and an engineer needs to work out why.
+A benefit I still appreciate is being able to lift one condition out of a long Journey and put a set of answers beside it in a unit test. A teammate investigating why a household reached the wrong step can now see which part of the condition matched. They can also keep that example around for the person who changes the operator next.
 
-If I were planning this again, I'd put “edit, save, switch back, reopen” near the top of the test plan. It takes one line to write down and tells me far more about a migration than switching a flag off on an untouched demo.
+If you're running a similar migration, there's one sequence I'd put in the test plan from the beginning. Make an edit with the new engine, save it, switch back and open the result in the old editor. Look for the edit you just made. That was the question our rollback plan actually needed to answer.

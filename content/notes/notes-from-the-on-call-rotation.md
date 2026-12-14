@@ -17,9 +17,9 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-The button someone clicked was “create”. They were starting an epilot Journey from a blueprint, which is a reusable starting point for a flow. The error appeared in the browser, in a part of the product I recognised. The more interesting question was what was different about the organisation they were creating it in.
+On one of my first-responder shifts, someone reported that they couldn't create a Journey from a blueprint. A blueprint gives you a starting configuration for a form. They clicked Create and the error appeared in the browser. As a frontend engineer I knew where that button lived, so I had an obvious place to start looking.
 
-It had no default design. Trying the same steps with an account that already had one made everything look fine. Rebuilding the button would have been a very tidy way to spend the afternoon on the wrong problem.
+The same blueprint worked in another account. That was the detail I needed. The organisation where creation failed had no default design. I could have spent the afternoon reading the button component and learned very little about why that customer was blocked.
 
 On our team the first responder picks up the incoming reports for the week. Some arrive as alerts. Others are questions from Customer Success, or an odd chart a colleague has spotted. The person's first question is often just “Can our customer carry on?” A link to a ticket proving that engineering has seen the issue doesn't do much for them if they have somebody waiting on the phone.
 
@@ -29,7 +29,7 @@ I also wrote the weekly update during those rotations. It's surprising how quick
 
 On our on-call rotation I learned to write down three things before I get attached to a theory. What did the person try? What did they actually see? What's the smallest difference between that setup and one that works? For the blueprint issue, that last question took me from the browser to the request and then to how designs were stored.
 
-There were two pieces of work. We needed to handle creating a Journey when there was no suitable design, and we needed to understand how editing a design could leave the organisation without a default in the first place. I worked through that with the engineers who knew those services. I found it much easier to ask for help once I could say where my observations stopped and where my guess began.
+I followed the request across the services involved and worked with their owners on two fixes. Journey creation had to cope with an organisation that had no design. We also fixed the edit that could leave the organisation without a default in the first place. I found it much easier to involve another engineer once I could show them the same blueprint succeeding in one account and failing in another.
 
 One small improvement to my handovers was including the comparison that ruled something out. “The same blueprint works when a default design exists” gives the next engineer a starting point. They can check the assumption against the service they know. “Could you take a look at blueprints?” sends them back to the beginning. The first approach also makes it easier for me to stay involved after I've reached a part of the stack I don't own.
 
@@ -41,9 +41,9 @@ That's why I try to reproduce the customer's action before reading too much of t
 
 We also investigated a case where the first render of an embed had become noticeably slower. A fast local preview didn't settle it. We needed the form on a host page, measured from the point where the host asked for it. Once we'd addressed the delay, the meaningful check was to repeat the original measurement. A successful deployment only told the colleague waiting for an update that new code was out.
 
-## Check the thing doing the counting
+## The missing iframe visits
 
-A different lesson came from looking at how many people were using embedded Journeys. We had different ways to embed a Journey, so it's tempting to compare the lines on a dashboard and read the gap as people moving from one to the other. But if one type of embed stops reporting, the other can look more popular without a single customer changing anything.
+One dashboard gave me a lesson I'd happily have learned some other way. We were following adoption of our new web component alongside the existing iframe embed. The chart looked encouraging. Then we found that iframe sessions had stopped coming through to monitoring. We were comparing visits from one working source with visits from a source that was missing data.
 
 Now, when a chart gives me especially pleasing news, I try an ordinary visit that _should_ show up. I want to see an event from that path before I use the chart to explain what our customers did. It's one of the cheapest checks a stint on call has added to my routine.
 
@@ -57,8 +57,13 @@ I also separate reproducing the symptom from proving its cause. Creating from th
 
 When I'm weighing a rollback against a small repair, I try to state what each would restore. Can someone resume their work immediately by going back a release? Has the change already written data that an older version will read differently? Is there a smaller option the feature owner can switch off? The answer depends on what actually reached the customer. The investigation gives whoever makes that decision more than a guess about the last commit.
 
-I also try to leave one regression case behind. For the blueprint issue I'd want a test for an organisation starting without a design and another for editing a non-default design. The first protects the person creating a new Journey. The second protects an existing team from getting into that state later. A fix to either end could pass its own test while the other problem quietly survives.
+For the blueprint issue, for example, there are two regression cases worth keeping.
+
+- Create a Journey in an organisation that starts without a design.
+- Edit a design that isn't the default and check that the original default survives.
+
+They protect different people. One is trying to use a blueprint today. The other already has a working setup and ought to be able to edit a design without breaking what their colleague does tomorrow.
 
 For the people talking to the customer I leave out most of that detail. They need the action that used to fail, the conditions under which we've checked it and whether the customer needs to retry or reconfigure anything. I like to include what we still haven't verified, especially if the customer has a setup we couldn't reproduce exactly. It gives the next person on the rotation a concrete follow-up too.
 
-One thing I carry back to feature development is the short update we give the people supporting the customer. What happened, what can they do now and do they need to change anything? I used to think the interesting engineering ended once I understood the cause. Being the person someone is waiting on makes that last question feel quite a bit more important.
+Before I did the rotation, I'd probably have called the blueprint issue done once I understood why the request failed. The colleague who raised it still had to go back to a customer. Being able to tell them they could retry Create, in the account that failed the first time, turned out to be the part of the fix they were waiting for.

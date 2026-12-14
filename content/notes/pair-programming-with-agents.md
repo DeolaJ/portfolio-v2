@@ -29,10 +29,30 @@ Take the green button again. If the primary colour is already a design setting, 
 
 We gave the agent the references we use ourselves and a way to check its output against maintained selectors. I wrote about the practical setup in [our epilot engineering post](https://dev.to/epilot/you-should-skill-it-solving-a-year-old-css-bottleneck-with-an-ai-skill-2ioa).
 
+For the CSS work the difference between a current selector and an incidental one is quite important. The browser can show both on exactly the same button. One is a class we've documented so agencies can keep using it. The other might change when a component is rebuilt. CSS targeting either could look correct today. Only the first is a sensible answer to hand to someone who will paste it into a live Journey and leave it there.
+
+That's why I like giving an agent a small set of real options. It can recommend a design setting, use a documented class, or explain that the requested part doesn't currently have a supported hook. That third answer is valuable! If the only acceptable output is a stylesheet, we've more or less asked it to invent a selector when it runs out of good choices. A colleague getting an honest limitation can take it to the team that owns the component.
+
 ## What I keep for myself
 
 I use a similar approach when I'm working in unfamiliar code. I'll ask an agent to follow the path from a setting in the builder to the component that reads it. Then I'll open those files. Seeing the path saves me time, and reading it usually gives me a better next question than asking for the implementation straight away.
 
 When a patch is ready, I like to try one thing outside the example I gave it. For CSS, that could be tabbing to the button or trying the customer's existing theme. For a saved configuration, it could be opening something created by the previous version. The agent had my example in front of it. The person using the product will have their own.
+
+## What a normal day looks like
+
+I use an agent differently depending on what I already know. If I'm new to a service, the most useful answer might be three files and the order to read them in. If I've already reproduced a bug, I can give it the failing behaviour and ask for a small test. And if I'm trying to explain a feature to Customer Success, a draft release note is a good way of finding the assumptions I've left in my own explanation.
+
+I still read the tests first on a generated patch. Say the task is “keep a customer's custom button style when they open the editor again”. A test that creates a new design and sees a green button hasn't covered the problem. I'd want a design saved by the earlier editor, a change to an unrelated setting, and a second visit. If a patch makes the example pass by applying the green style to every button, one look at the diff should be enough to send it back. Having the behaviour written down gives me something precise to review it against.
+
+There's a practical limit to how much of this I'll ask for at once. Generating changes across five packages is quick. Reading the call sites, checking the assumptions and explaining the result to another engineer still takes an afternoon. I get better results when I can describe the next change and its acceptance check in the same paragraph. The agent can help trace the rest without turning all of it into a patch.
+
+## Checking a confident answer
+
+I learned this one the slightly embarrassing way. Some usage numbers once looked great, right up until it turned out a tracking bug was hiding part of the traffic. No amount of polished analysis on top would have caught that, because the problem sat underneath it. Now, whenever a number is going to shape a decision, I go to the source and check how it was counted before I repeat it to anyone.
+
+It's an especially relevant lesson when I ask for help researching a feature. A tidy table of adoption figures looks persuasive. I want to know which path sent each event, whether both versions sent it over the same period, and what counts as one use. Those are questions about the product and its instrumentation. No amount of fluency in the answer substitutes for trying a visit that should be counted.
+
+With something a customer will see, I keep a person at the end of the workflow. For the CSS helper that means a colleague tries the result on the right design and decides whether it reflects the request. For code it means I can explain the change to a reviewer in my own words. If the only explanation I have is the one the agent supplied, I probably have a little more reading to do.
 
 I still enjoy writing code by hand. What I particularly appreciate about working this way is that colleagues can now answer some questions without waiting for me to fit a small CSS request between two larger jobs. That's a better measure of the tool's value to me than counting how many lines it wrote.

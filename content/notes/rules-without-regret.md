@@ -22,6 +22,24 @@ Changing a question from “How do you heat your home?” to “What heating do 
 
 Those rules decide things people care about. Someone asking for a heat pump might see a different set of questions from someone registering a gas connection. A new rule editor would be a nice improvement for the person building that form. Changing where their existing customers ended up would be quite a surprise.
 
+The older engine stored conditions as strings and evaluated them inside React hooks. That made perfect sense from the viewpoint of rendering a form. It was less convenient when I wanted to answer a small question like “Will this rule still match if I move the heating block?” I needed quite a bit of surrounding application behaviour to test a decision that was, at heart, a function of a rule and a set of answers.
+
+Here's a sketch of the change in representation. The first condition uses a name and a position. The newer example can use stable IDs and combine conditions explicitly. The example is shortened to show the difference.
+
+```js
+// Before: a string with its own syntax, pointing at a block by name
+const legacyCondition = '$$Step 2/Heating type$$::=::%%heat pump%%';
+
+// After: structured data, now also expressing a second condition
+const rule = {
+  all: [
+    { block: 'b_42', operator: 'equals', value: 'heat_pump' },
+    { block: 'b_57', operator: 'greaterThan', value: 10 },
+  ],
+  action: { type: 'showBlock', target: 'b_61' },
+};
+```
+
 ## The problem with switching back
 
 A former teammate laid the foundation for a new engine that could run outside React and refer to blocks by ID. I led the rollout and the work of getting the editor and existing Journeys across. Being able to give the engine a rule and a set of answers in a unit test was already an improvement. The harder test involved two versions of the builder and one saved Journey.
@@ -30,10 +48,24 @@ Imagine we turn on the new engine for a team on Monday. They edit a rule and sav
 
 For a period, the builder read the old representation, converted it for the new engine, and wrote changes back in the old format. That gave us room to compare behaviour and expand the rollout gradually. It also meant holding back changes that couldn't survive that round trip. There was no point offering an operator the old format couldn't express while we were relying on it as our way back.
 
+A small example made the round trip easier to discuss. Suppose a team opens a Journey created in the old editor and changes the value “gas” to “heat pump”. With the new flag on, we'd evaluate the rule using the structured representation. When the author saved it, the value in the old representation still needed to reflect their edit. Switching back should show the new answer in the old editor. A fallback that silently restored yesterday's answer would be almost as worrying as one that failed to load.
+
+We started with internal configurations, then widened the rollout as we got more examples of how existing Journeys behaved. That sequence gave QA time to try edits as well as submissions. I wanted evidence about the bit we were about to expose next. A brand-new Journey with a single condition tells me very little about a template someone has been duplicating and adapting for years.
+
 ## The cases I would test again
 
 I would start with an old Journey and duplicate a block that has a rule. Does the copy point to its own question or to the original one? Then I'd delete a question that another step reads, and go back and change an answer after a step has been skipped. These edits reveal assumptions that are hard to see in a test where the author creates the perfect rule on the first try.
 
 Before migrating stored configurations we also looked through existing templates for references that no longer made sense. That gave us examples to work through with QA, including setups that had worked because the old engine was unusually forgiving.
+
+There was another uncomfortable category in that audit. A rule could be technically wrong and still produce a result a customer depended on. If the old engine quietly ignored a missing question, an author might have built the next step around the route that happened to run. Fixing the evaluation could now send households somewhere new. From the author's perspective their form changed overnight and they didn't touch it.
+
+I try to take one of those configurations and write down two things separately. What does the current form do with a particular answer? What do we think the rule is meant to do? The first is an observation. The second sometimes needs the author's input. That distinction helped us decide which fixes belonged in the migration, which configurations needed attention first and what to tell the people supporting a rollout.
+
+## What the new representation bought us
+
+A builder can offer sensible comparisons for a number once it knows both the type and the operator. Someone working on a grid-connection form can express a combination of answers instead of chaining a string of intermediate conditions and remembering which order they're evaluated in. We could also show relationships in a map and give authors a drawer for working on rules together. Those editor changes were easier to justify once we could trust how existing rules behaved.
+
+My favourite outcome is a rather unglamorous one. A teammate can now take a tricky condition out of a large Journey, put the answers next to it in a small test and understand why it matched. That's valuable when introducing a new operator. It's just as valuable on call, when somebody says that one version of the form led them to a different step and an engineer needs to work out why.
 
 If I were planning this again, I'd put “edit, save, switch back, reopen” near the top of the test plan. It takes one line to write down and tells me far more about a migration than switching a flag off on an untouched demo.

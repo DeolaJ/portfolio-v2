@@ -2,6 +2,7 @@ import React, { ReactElement } from 'react';
 import Head from 'next/head';
 import { GetStaticProps } from 'next';
 import { createClient } from 'contentful';
+import { loadNotes, noteSummary } from '../src/utils/loadNotes';
 
 import NotesPage from '../src/components/pages/notes';
 import Layout from '../src/components/layout';
@@ -62,9 +63,7 @@ export const getStaticProps: GetStaticProps = async () => {
     accessToken: process.env.CONTENTFUL_ACCESS_TOKEN,
   });
 
-  const notesPost = await client
-    .getEntries({ content_type: 'notes', order: '-sys.createdAt' })
-    .then((response) => response.items);
+  const notesPost = (await loadNotes(client)).reverse().map(noteSummary);
 
   return {
     props: {

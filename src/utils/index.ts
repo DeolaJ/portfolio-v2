@@ -125,7 +125,8 @@ const months = [
 ];
 
 export function formatDate(date: string): string {
-  const dateObj = new Date(date);
+  // Markdown dates are calendar days without a timezone.
+  const dateObj = new Date(date.length === 10 ? date + 'T12:00:00' : date);
   let formattedDate = '';
 
   formattedDate += months[dateObj.getMonth()];

@@ -47,6 +47,7 @@ export type ProjectProps = {
 };
 
 export type NotePropsFields = {
+  imageAlt?: string;
   title: string;
   subtitle: string;
   slug: string;

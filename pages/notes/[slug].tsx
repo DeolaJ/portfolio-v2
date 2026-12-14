@@ -8,10 +8,13 @@ import { createClient } from 'contentful';
 import Layout from '../../src/components/layout';
 import NotePostPage from '../../src/components/posts/note-post';
 
-import { NoteProps, NotePropsFields, NotePostProps } from '../../src/types';
-import { getNextAndPrevious, generateNotePosts } from '../../src/utils';
+import { NotePostProps } from '../../src/types';
+import { getNextAndPrevious } from '../../src/utils';
+
+import { loadNotes, noteSummary } from '../../src/utils/loadNotes';
 
 function NotePost({ notePost, navigationPosts, postContent }: NotePostProps): ReactElement {
+  const coverUrl = new URL(notePost.fields.imageLink, 'https://deolaj.com').href;
   return (
     <>
       <Head>
@@ -27,14 +30,17 @@ function NotePost({ notePost, navigationPosts, postContent }: NotePostProps): Re
           )}, ${notePost.fields.title}`}
         />
 
-        <meta name="twitter:image:src" content={notePost.fields.imageLink} />
+        <meta name="twitter:image:src" content={coverUrl} />
         <meta name="twitter:title" content={notePost.fields.title} />
         <meta property="og:title" content={notePost.fields.title} />
         <meta name="twitter:description" content={notePost.fields.subtitle} />
-        <meta name="og:description" content={notePost.fields.subtitle} />
+        <meta name="description" content={notePost.fields.subtitle} />
+        <link rel="canonical" href={`https://deolaj.com/notes/${notePost.fields.slug}`} />
+        <meta property="og:type" content="article" />
+        <meta property="og:description" content={notePost.fields.subtitle} />
         <meta name="twitter:site" content={notePost.fields.title} />
-        <meta property="og:url" content={`www.deolaj.com/notes/${notePost.fields.slug}`} />
-        <meta property="og:image" content={notePost.fields.imageLink} />
+        <meta property="og:url" content={`https://deolaj.com/notes/${notePost.fields.slug}`} />
+        <meta property="og:image" content={coverUrl} />
         <meta property="og:site_name" content={notePost.fields.title} />
       </Head>
 
@@ -55,33 +61,17 @@ export const getStaticProps: GetStaticProps = async (context) => {
     accessToken: process.env.CONTENTFUL_ACCESS_TOKEN,
   });
 
-  const notePosts: NoteProps[] = await client
-    .getEntries<NotePropsFields>({ content_type: 'notes', order: 'sys.createdAt' })
-    .then((response) => {
-      const posts = generateNotePosts(response.items);
-      return posts;
-    });
+  const notes = await loadNotes(client);
+  const index = notes.findIndex((note) => note.fields.slug === context.params.slug);
+  if (index < 0) return { notFound: true, revalidate: 30 };
 
-  const currentNotePost: NoteProps[] = await client
-    .getEntries<NotePropsFields>({
-      content_type: 'notes',
-      'fields.slug': `${context.params.slug}`,
-    })
-    .then((response) => {
-      const posts = generateNotePosts(response.items);
-      return posts;
-    });
-
-  const body = currentNotePost[0].fields.body;
-  const postContent = await renderToString(body);
-
-  const index = notePosts.findIndex((notePost) => notePost.fields.slug === context.params.slug);
-
-  const navigationPosts = getNextAndPrevious(notePosts, index);
+  const postContent = await renderToString(notes[index].fields.body);
+  const summaries = notes.map(noteSummary);
+  const navigationPosts = getNextAndPrevious(summaries, index);
 
   return {
     props: {
-      notePost: currentNotePost[0],
+      notePost: summaries[index],
       navigationPosts,
       postContent,
     },
@@ -95,13 +85,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     accessToken: process.env.CONTENTFUL_ACCESS_TOKEN,
   });
 
-  const notePosts: NoteProps[] = await client
-    .getEntries<NotePropsFields>({ content_type: 'notes', order: 'sys.createdAt' })
-    .then((response) => {
-      const posts = generateNotePosts(response.items);
-      return posts;
-    });
-
+  const notePosts = await loadNotes(client);
   const paths = notePosts.map(({ fields: { slug } }) => ({ params: { slug } }));
 
   return {

@@ -3,8 +3,7 @@ const fs = require('fs');
 const globby = require('globby');
 const { createClient } = require('contentful');
 
-// const { generateArtPosts, generateNotePosts, generateProjectPosts } = require('./sitemapUtils');
-const { generateNotePosts } = require('./sitemapUtils');
+const { loadNotes } = require('./loadNotes');
 
 async function generateSiteMap() {
   const pages = await globby([
@@ -32,13 +31,7 @@ async function generateSiteMap() {
 
   // const artPaths = artPosts.map(({ fields: { slug } }) => slug);
 
-  const notePosts = await client
-    .getEntries({ content_type: 'notes', order: 'sys.createdAt' })
-    .then((response) => {
-      const posts = generateNotePosts(response.items);
-      return posts;
-    });
-
+  const notePosts = await loadNotes(client);
   const notePaths = notePosts.map(({ fields: { slug } }) => slug);
 
   // const projectPosts = await client

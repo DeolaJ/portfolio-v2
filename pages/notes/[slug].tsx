@@ -10,6 +10,7 @@ import NotePostPage from '../../src/components/posts/note-post';
 
 import { NoteProps, NotePropsFields, NotePostProps } from '../../src/types';
 import { getNextAndPrevious, generateNotePosts } from '../../src/utils';
+import { SITE_NAME } from '../../src/constants/site';
 
 function NotePost({ notePost, navigationPosts, postContent }: NotePostProps): ReactElement {
   return (
@@ -22,20 +23,20 @@ function NotePost({ notePost, navigationPosts, postContent }: NotePostProps): Re
 
         <meta
           name="keywords"
-          content={`Adeola, Adeyemo, Joseph, Adeola Adeyemo, Adeola Adeyemo J., front end, frontend, developer, react, ui engineer, frontend engineer, lagos, nigeria, front end developer, developer, ${notePost.fields.tags.join(
-            ', '
-          )}, ${notePost.fields.title}`}
+          content={`${notePost.fields.tags.join(', ')}, ${notePost.fields.author || SITE_NAME}`}
         />
+        <meta name="description" content={notePost.fields.subtitle} />
+        <meta name="author" content={notePost.fields.author || SITE_NAME} />
 
         <meta name="twitter:image:src" content={notePost.fields.imageLink} />
         <meta name="twitter:title" content={notePost.fields.title} />
         <meta property="og:title" content={notePost.fields.title} />
         <meta name="twitter:description" content={notePost.fields.subtitle} />
-        <meta name="og:description" content={notePost.fields.subtitle} />
-        <meta name="twitter:site" content={notePost.fields.title} />
-        <meta property="og:url" content={`www.deolaj.com/notes/${notePost.fields.slug}`} />
+        <meta property="og:description" content={notePost.fields.subtitle} />
         <meta property="og:image" content={notePost.fields.imageLink} />
-        <meta property="og:site_name" content={notePost.fields.title} />
+        <meta property="og:type" content="article" key="og:type" />
+        <meta property="article:published_time" content={notePost.sys.created} />
+        <meta property="article:modified_time" content={notePost.sys.updated} />
       </Head>
 
       <Layout>

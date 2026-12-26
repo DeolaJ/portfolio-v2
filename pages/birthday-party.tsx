@@ -22,19 +22,14 @@ function BirthdayParty(): ReactElement {
           content="https://res.cloudinary.com/dzpntisxj/image/upload/c_crop,g_center,h_2000,w_3200/v1637825191/digital-art/Untitled_Artwork_e27daz.jpg"
         />
 
-        <meta name="twitter:site" content="Details about my birthday party on the 22nd" />
-
         <meta name="twitter:title" content="Birthday Party| Adeola Adeyemo" />
         <meta name="twitter:description" content="Details about my birthday party on the 22nd" />
         <meta
           property="og:image"
           content="https://res.cloudinary.com/dzpntisxj/image/upload/c_crop,g_center,h_2000,w_3200/v1637825191/digital-art/Untitled_Artwork_e27daz.jpg"
         />
-        <meta property="og:site_name" content="Birthday Party| Adeola Adeyemo" />
 
         <meta property="og:title" content="Birthday Party| Adeola Adeyemo" />
-
-        <meta property="og:url" content="www.deolaj.com/birthday-party" />
 
         <meta property="og:description" content="Details about my birthday party on the 22nd" />
       </Head>

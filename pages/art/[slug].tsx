@@ -26,8 +26,13 @@ function ArtPost({ artPost, navigationPosts }: ArtPostProps): ReactElement {
         />
         <meta name="twitter:title" content={artPost.fields.title} />
         <meta property="og:title" content={artPost.fields.title} />
-        <meta name="twitter:site" content={artPost.fields.title} />
-        <meta property="og:url" content={`www.deolaj.com/art/${artPost.fields.slug}`} />
+        {artPost.fields.description && (
+          <>
+            <meta name="description" content={artPost.fields.description} />
+            <meta name="twitter:description" content={artPost.fields.description} />
+            <meta property="og:description" content={artPost.fields.description} />
+          </>
+        )}
         <meta property="og:image" content={artPost.fields.imageUrl} />
         <meta property="twitter:image:src" content={artPost.fields.imageUrl} />
       </Head>

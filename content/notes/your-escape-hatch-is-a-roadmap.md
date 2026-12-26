@@ -53,7 +53,7 @@ Take the focus colour. A setting needs a name an author can recognise, a preview
 
 ## What belongs in Design Builder?
 
-I wouldn't turn every request into a switch. A global button colour has a clear meaning across a Journey. “Put these two fields next to each other on desktop, except on this one step” needs a conversation about layout, reading order and mobile behaviour. An extra checkbox is a very small picture of that problem.
+I wouldn't turn every request into a switch. A global button colour has a clear meaning across a Journey. “Put these two fields next to each other on desktop, except on this one step” needs a conversation about layout, reading order and mobile behaviour. A checkbox can't answer that.
 
 There is a cost to adding an option too. Someone has to name it, decide what the default should be for designs that already exist and check how it combines with the other settings. Mapping each control to the same design token the components already read helped us make that manageable. It also gave an agency somewhere familiar to look when a stylesheet overrode what they had just changed in the editor.
 

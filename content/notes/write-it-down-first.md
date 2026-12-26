@@ -31,15 +31,13 @@ I also put a sentence near the top saying what I need from the reader. “Can th
 3. **What am I unsure about?** Name the question and ask the person who can answer it. “Would this block someone from saving a working form?” gets me better feedback than “Any thoughts?”
 4. **How will we try it?** Say who can try the change first, what would persuade us to continue and what we'd do if we're wrong.
 
-For a small change, a few paragraphs will do. A proposal that changes saved data deserves more room because the person who has to undo it needs a credible plan. I tend to put that technical detail after the scenario so people can contribute without having to read every section.
+For a small change, a few paragraphs will do. Take the question of what to do with an unfinished row in a dialog that generates an embed snippet. The options are to include it, discard it or ask the person to complete it. A compact note with an example of the generated result and the reason for our choice is enough. Nobody needs a long design history to work out why the Apply button isn't available yet.
 
 ## When the change needs more space
 
-For a change that touches several teams I usually put a short summary first, then the problem people have today, its cause as far as we understand it, and the options we considered. After that I describe what would change for a customer, what we don't yet know and how we'd roll it out. Implementation details can sit further down. Somebody from Customer Success can question the scenario even if they never get as far as the data model.
+A proposal that touches several teams or changes saved data deserves more room, because the person who has to undo it needs a credible plan. I usually put a short summary first and keep the implementation details further down. Somebody from Customer Success can question the scenario even if they never get as far as the data model.
 
 I try to give the alternative a fair hearing. For a missing configuration reference, improving the help article is a real option. It costs much less than a panel. Its weakness is that the person who deleted the question may never know there's a reason to open the article. Writing that down tells a reviewer what evidence could change my mind. If they can show authors already look for help at precisely that point, my proposed solution has some work to do.
-
-For small decisions I'll happily do this in a few paragraphs. Take the question of what to do with an unfinished row in a dialog that generates an embed snippet. The options are to include it, discard it or ask the person to complete it. A compact note with an example of the generated result and the reason for our choice is enough. Nobody needs a long design history to work out why the Apply button isn't available yet.
 
 ## Back to the CSS assistant
 

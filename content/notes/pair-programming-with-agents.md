@@ -41,7 +41,7 @@ When a patch is ready, I like to try one thing outside the example I gave it. Fo
 
 ## Reviewing the result
 
-I find it easier to review a generated change when I've decided what I expect to stay working. If I've already reproduced a bug, I'll give the agent the failing steps and ask it to write a test first. I run that test against the version with the bug. If it passes there too, we have a much smaller problem to untangle than an entire implementation whose tests happen to be green.
+I find it easier to review a generated change when I've decided what I expect to stay working. If I've already reproduced a bug, I'll give the agent the failing steps and ask it to write a test first. I run that test against the version with the bug. If it passes there too, the test isn't testing the bug. Better to find that out before reading the implementation.
 
 I still read the tests first on a generated patch. Say the task is “keep a customer's custom button style when they open the editor again”. A test that creates a new design and sees a green button hasn't covered the problem. I'd want a design saved by the earlier editor, a change to an unrelated setting, and a second visit. If a patch makes the example pass by applying the green style to every button, one look at the diff should be enough to send it back. Having the behaviour written down gives me something precise to review it against.
 

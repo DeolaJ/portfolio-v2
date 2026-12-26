@@ -29,7 +29,7 @@ There are two people I have to think about when I change a field like this. One 
 
 I found it helpful to follow the issue upwards through the [component library we built](https://dev.to/epilot/building-a-scalable-react-component-library-lessons-from-concorde-elements-kdi). Take a field that visually shows an error. At the component level, can the control identify the message that belongs to it? At the block level, does that message survive when the author supplies a custom label? At the Journey level, can someone who pressed Continue find the field and recover? I can fix the first problem once, but I need all three views to know the person can finish.
 
-For our components we used automated axe checks alongside interaction tests. An automated check can tell me that a control has no accessible name. An interaction test can open a dialog, press Escape and assert that focus returns to the button that opened it. Neither can tell me whether “Select” is a helpful name for each of four different controls on the same step.
+For our components we used lint rules to catch things like invalid roles in review, plus automated axe checks and interaction tests. An automated check can tell me that a control has no accessible name. An interaction test can open a dialog, press Escape and assert that focus returns to the button that opened it. Neither can tell me whether “Select” is a helpful name for each of four different controls on the same step. I like the fast feedback while the person who wrote the change still has the code open. I save the manual time for questions a passing test leaves unanswered. Would I know which field just failed? If I listen to the error by itself, do I know what I can enter instead?
 
 When I'm unsure about calendar interactions, I like to compare them with the worked example in the [W3C date picker guide](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/). Then I try the actual Journey with a keyboard and a screen reader. Knowing what should happen makes it much easier to hear the moment something goes missing.
 
@@ -38,8 +38,6 @@ When I'm unsure about calendar interactions, I like to compare them with the wor
 Take a toggle switch. I can usually tell what it does by looking at the text beside it. A screen reader announcing “switch, off” leaves out the one detail I need. What did I just turn off? We fixed the accessible names on our switches so the label and the state could be heard together.
 
 We also changed what happens when a modal closes. Focus goes back to the control that opened it. An interaction test for a date picker can start at the calendar button, press Enter, choose a date and close the dialog. Then press Tab once more. If you land in the site navigation, you got your date but lost your place. It's worth trying Escape as well because cancelling can take a different path through the code.
-
-We used lint rules to catch things like invalid roles in review and axe checks to catch issues in the rendered component. I like having both because they give fast feedback while the person who wrote the change still has the code open. I save the manual time for questions a passing test leaves unanswered. Would I know which field just failed? If I listen to the error by itself, do I know what I can enter instead?
 
 ## Working through an audit
 

@@ -27,7 +27,7 @@ I embedded the sales Journeys on the fictional supplier's site using our web com
 
 In Germany a Stadtwerk is a local utility. That gave me a useful constraint when deciding what belonged on the site. A householder might arrive knowing they need electricity for a new flat. They probably don't know we call the part that collects their details a Journey. If I labelled the navigation the way we label our product modules, I'd have made a very convincing website for my colleagues and a rather confusing one for everyone else.
 
-It also changed what I wanted from the page before the form. Put two tariff options next to each other and suddenly there's a real question for the demo. After I choose one, does the next screen remember which one? If the presenter has to tell me to select it again, I can see exactly where the integration ends. That's a much better conversation to have with an engineer than “Can you make the first screen a bit nicer?”
+It also changed what I wanted from the page before the form. Put two tariff options next to each other and suddenly there's a real question for the demo. After I choose one, does the next screen remember which one? If the presenter has to ask me to select it again, that's where the integration stops. That's a much better conversation to have with an engineer than “Can you make the first screen a bit nicer?”
 
 For once I had to install the thing I'd been helping other people install. In Journey Builder the first question is right there when the preview opens. On the demo site I had navigation, copy and a sticky header above it. I could finally see how far someone on a phone had to scroll before they even got to the question. I also had to decide whether the form should inherit the site's typeface. These were exactly the choices an agency had to make with our SDK.
 
@@ -53,7 +53,7 @@ It helped with my own customer work too. When I built a tariff calculator design
 
 ## What would someone actually take home?
 
-A Blueprint is a ready-made starting configuration in epilot. The question about turning the demo into one made me look at the site a little differently. A convincing fictional tariff is great in a presentation. A utility installing a starting template would need to know where to substitute its own products, branding and contact details. Those are two different promises. I'd start by asking someone to copy just one flow for their own use and watch which parts they expect to carry over.
+A Blueprint is a ready-made starting configuration in epilot. Hearing that people wanted a site like this as a starting point made me look at it a little differently. A convincing fictional tariff is great in a presentation. A utility installing a starting template would need to know where to substitute its own products, branding and contact details. Those are two different promises. I'd start by asking someone to copy just one flow for their own use and watch which parts they expect to carry over.
 
 There's a maintenance question in there too. A demo doesn't complain when its instructions grow out of date. I'd give each showcased flow one short rehearsal an engineer or a sales colleague can run from the homepage. Choose a tariff, reach the matching form, check the selection and return to the site. That's small enough to run before a meeting and specific enough to tell us what broke.
 

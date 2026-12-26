@@ -29,7 +29,7 @@ At Formplus, working on a PDF builder meant thinking about two people. One perso
 
 Some of my first changes at epilot were to a paragraph block that needed a two-column list, the way nested lists rendered and a shared Chip component. I enjoyed them for much the same reason I enjoyed CSS when I started. I could open the browser and see what I'd done. The difference was that someone at a utility would put their own content into those components long after I finished working on them.
 
-Later I worked on validation rules for those forms. Someone had to decide how a supplier would describe a rule, where we would save it and what should happen when a second form started using it. I built the API and the rule-management interface. A teammate worked on the condition format and on tracking where a rule was used. Between us we had to make sure the editor could tell someone what they'd affect before they changed a shared rule.
+Later I worked on validation rules for those forms. I built the API and the rule-management interface, and a teammate worked on the condition format and on tracking where a rule was used. Between us we had to make sure the editor could tell someone what they'd affect before they changed a shared rule. I wrote more about that in [my note on reusable validation rules](/notes/let-customers-define-valid).
 
 I didn't wake up one morning with a different set of skills. I had a feature I wanted to see through and a good reason to learn enough about the next layer to make a decision there. Sometimes that meant asking a teammate who understood a service better than I did to read my proposal before I wrote any code.
 
@@ -47,7 +47,7 @@ A nice place to start is a feature you already know well. Follow a value from th
 
 If you're mentoring someone making a similar move, I'd start with the work they already do well. A frontend engineer who knows how people recover from a bad input has something valuable to bring to the design of the API error. Ask them which information they need to guide the customer back to the right field. Then look together at whether the service can actually provide it. That's a real design decision they can own without waiting until they know the whole backend.
 
-One habit I'd borrow much earlier is writing the short customer-facing explanation before building the feature. Who needs it? What can they now do? What happens to something they configured last year? I have caught more than one gap just imagining a colleague trying to demonstrate my answer. Afterwards, hearing which part they actually had to explain tells me whether I solved the problem I thought I was solving.
+One habit I'd borrow much earlier is writing the short customer-facing explanation before building the feature. Who needs it? What can they now do? What happens to something they configured last year? Imagining a colleague demoing my answer has caught more than one gap for me. Afterwards, hearing which part they actually had to explain tells me whether I solved the problem I thought I was solving.
 
 I also ask different questions about a pull request now. Passing tests can tell me I've implemented the behaviour we specified. They won't tell me whether an agency can find the new SDK option, or whether the colleague who raised the original issue knows it's ready to try. I like having a hand in that last part. It sometimes turns up the most interesting bit of work in the whole feature.
 

@@ -27,11 +27,9 @@ We could show an example in the placeholder, but that disappeared as soon as som
 
 ## One rule, several places to use it
 
-I built the API for storing rules and the interface for managing and attaching them to fields in Journey Builder. We made a rule something you can name, reuse and give a helpful error message. A colleague worked on the condition format and on tracking where a rule is used. That last part became important as soon as we allowed the same rule in more than one place.
+I built the service that stores the rules for each organisation, and the interface for creating them and attaching them to fields in Journey Builder. We made a rule something you can name, reuse and give a helpful error message. You pick one on the field, and you can open the rule editor without losing your place. Keeping the manager separate mattered to me because the supplier's definition of a valid account number should still make sense if the next team wants to collect it somewhere else. A colleague worked on the condition format and on tracking where a rule is used. That last part became important as soon as we allowed the same rule in more than one place.
 
 Here's a made-up format I'd use to test the experience. The supplier wants `VK` followed by six digits. `VK000123` should pass. `VK123` should fail with an instruction explaining how many digits to enter. Storing the input as a number would lose the leading zeroes. A small example like that can tell me quite a lot about the UI, the rule and the data we're saving.
-
-For the first version we supported regular expressions. Someone comfortable with regex could set up that format once, and other builders could pick it by its familiar name. That gave us a manageable first release. It also meant that the person entering an account number could get an explanation in the supplier's own words.
 
 ## What shipped first
 
@@ -49,9 +47,7 @@ const accountNumberPattern = {
 };
 ```
 
-I liked this version because the author could describe the format in the same order they'd say it out loud. We could even generate an example from the pieces. We left that editor out of the first release. We shipped a rules tab, a picker and support for regular expressions. Anyone comfortable writing the expression could set it up once for colleagues who'd only ever need to select it.
-
-I built a small service to store the rules per organisation and a separate interface for creating and editing them. In Journey Builder that meant a picker on the field and a way to open the rule editor without losing your place. Keeping the manager separate mattered to me because the supplier's definition of a valid account number should still make sense if the next team wants to collect it somewhere else.
+I liked this version because the author could describe the format in the same order they'd say it out loud. We could even generate an example from the pieces. We left that editor out of the first release. We shipped a rules tab, a picker and support for regular expressions. Anyone comfortable writing the expression could set it up once for colleagues who'd only ever need to select it. The person entering an account number still got an explanation in the supplier's own words.
 
 I use three sample values to explain a rule like this.
 

@@ -34,7 +34,7 @@ Consider a popup near the bottom of a step. Within its own document, the form kn
 
 ## A second way to render the same Journey
 
-We added a web component that can live in the host page. A shadow root gives us a place to scope the Journey's internal styles. The form can take part in the surrounding page layout, and we can deliberately expose the styling choices customers need. A shadow root is a styling boundary. I still treat the scripts on that page as part of the environment I'm choosing to run in.
+We added a web component that can live in the host page. A shadow root gives us a place to scope the Journey's internal styles. The form can take part in the surrounding page layout, and we can deliberately expose the styling choices customers need. A shadow root keeps styles apart, not scripts. Whatever runs on the host page can still reach the form.
 
 I wanted an agency to be able to try the new embed without learning another API. We kept one SDK for both renderers. This is how you put a Journey inline on a page you own. Replace the example ID and point the last call at the element where the form should appear.
 

@@ -46,7 +46,7 @@ A former teammate laid the foundation for a new engine that could run outside Re
 
 Imagine we turn on the new engine for a team on Monday. They edit a rule and save it. On Tuesday they find a problem, so we turn the flag off. Can the old engine still read Monday's change? A feature flag is only half a rollback if the data has already moved on.
 
-For a period, the builder read the old representation, converted it for the new engine, and wrote changes back in the old format. That gave us room to compare behaviour and expand the rollout gradually. It also meant holding back changes that couldn't survive that round trip. There was no point offering an operator the old format couldn't express while we were relying on it as our way back.
+For a period, the builder read the old representation, converted it for the new engine, and wrote changes back in the old format. That gave us room to compare behaviour and expand the rollout gradually. It also meant holding back changes that couldn't survive that round trip. There was no point offering a new comparison the old format couldn't save while we were relying on it as our way back.
 
 A small example made the round trip easier to discuss. Suppose a team opens a Journey created in the old editor and changes the value “gas” to “heat pump”. With the new flag on, we'd evaluate the rule using the structured representation. When the author saved it, the value in the old representation still needed to reflect their edit. Switching back should show the new answer in the old editor. A fallback that silently restored yesterday's answer would be almost as worrying as one that failed to load.
 

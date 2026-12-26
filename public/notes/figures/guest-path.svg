@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 342" role="img" aria-labelledby="title desc">
+  <title id="title">Two routes through one example service</title>
+  <desc id="desc">From a public introduction, a customer can sign in to review their contract or continue as a guest to send a general request.</desc>
+  <rect width="720" height="342" rx="12" fill="#f5f2eb"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="214" y="24" width="292" height="52" rx="8" fill="#243332"/>
+    <text x="360" y="57" font-size="22" fill="#fff">Public introduction</text>
+    <g fill="none" stroke="#526663" stroke-width="3">
+      <path d="M360 76v28H186v29M360 104h174v29M186 191v39M534 191v39"/>
+    </g>
+    <g fill="#526663">
+      <path d="m180 127 6 9 6-9zm348 0 6 9 6-9zm-348 97 6 9 6-9zm348 0 6 9 6-9z"/>
+    </g>
+    <rect x="48" y="137" width="276" height="54" rx="8" fill="#d0e4dc"/>
+    <rect x="396" y="137" width="276" height="54" rx="8" fill="#f1dac5"/>
+    <g fill="#243332" font-size="21">
+      <text x="186" y="171">Sign in</text>
+      <text x="534" y="171">Continue as a guest</text>
+    </g>
+    <g fill="#fff" stroke="#b8c1b9" stroke-width="1.5">
+      <rect x="48" y="237" width="276" height="72" rx="8"/>
+      <rect x="396" y="237" width="276" height="72" rx="8"/>
+    </g>
+    <g fill="#243332" font-size="20">
+      <text x="186" y="281">Review my contract</text>
+      <text x="534" y="281">Send a general request</text>
+    </g>
+  </g>
+</svg>

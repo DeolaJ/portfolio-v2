@@ -53,7 +53,7 @@ const NoteCardItem: FC<NoteItemProps> = ({ note, index }) => {
         <div className="rounded-tl-md rounded-tr-md object-cover h-48 overflow-hidden">
           <Image
             src={note.fields.imageLink}
-            alt={note.fields.title}
+            alt={note.fields.imageAlt || note.fields.title}
             width={note.fields.imageWidth * 0.45}
             height={note.fields.imageHeight * 0.45}
             layout="intrinsic"

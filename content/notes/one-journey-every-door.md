@@ -17,44 +17,38 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-I led a project at epilot that started with a fairly simple question. How far should someone get through a service on their energy supplier's website before they need to sign in? If I'm looking up how to change my monthly payment, I can read the instructions straight away. The supplier needs to know who I am when I ask to see the amount on my contract.
+Should you have to sign in just to read how to change your monthly payment?
 
-Those are two moments in the same errand. For a long time our Journey Builder made the author choose between public and private for the whole thing. If a supplier wanted the process on its website and in its signed-in portal, it could end up maintaining two copies. Imagine updating the instructions in one and remembering the second copy three months later.
+You can read the instructions straight away. Your energy supplier only needs to know who you are when you ask to see the amount on your contract. Those are two moments in the same errand, and for a long time our Journey Builder treated them as one. The author had to pick public or private for the whole thing.
 
-The two copies could start out looking identical and still become two genuinely different services. Suppose the supplier adds an explanation about when a new payment amount takes effect. The web team updates the public flow, tests it and tells Customer Success the wording has changed. Somebody entering from the portal can still see the old explanation. From inside the company that might be two separate pieces of configuration. From the customer's side the same supplier has given two different answers.
+I led the project at epilot that let suppliers decide this step by step. One utility went on to use authenticated Journeys for things like meter readings and payment changes, with the same Journey on its website and in its portal.
 
-I wanted to keep the part both customers share in one place. The opening page could explain what the service does, what information to have ready and whether the change would be immediate. The author could then decide at which point the answers depend on a particular account. Looking at an actual service made that boundary much easier to draw than looking at a list of login methods.
+## The two-copies problem
+
+A supplier who wanted a service on its website and in its signed-in portal could end up maintaining two copies. Say they add a note about when a new payment amount takes effect. The web team updates the public flow and tests it. Anyone coming from the portal still sees the old text.
+
+Inside the company, that's two pieces of configuration. To the customer, it's one supplier giving two different answers.
+
+So I wanted the shared part to live in one place: what the service does, what to have ready and whether the change is immediate. The author then chooses the point where answers depend on a particular account.
 
 ## Adding a login block
 
-We put a login block in Journey Builder so the person configuring the service could make that choice. The introduction could stay open to anyone visiting the website. For a payment change, the author could place the block just before the first step that needs a contract. They could then update that opening explanation in one Journey, wherever the supplier used it.
-
-This is easier to see with two routes through the same form. An account holder can review a contract. A guest can send a general request for someone to follow up on. Both visitors start with the same explanation and come away expecting quite different things from the supplier.
+We added a login block to Journey Builder. The introduction stays open to anyone, and for a payment change the author places the block just before the first step that needs a contract.
 
 ![An example Journey branches at sign-in. An account holder can review a contract, while a guest can send a general request.](/notes/figures/guest-path.svg)
 
-Getting to that design took another pass. Our first version gave people two choices at the login block. Sign in or stop. That works for some services, but consider the person who has a question about changing a payment and hasn't set up a portal account. The supplier can still take their enquiry and have a colleague follow up. We added guest steps for services that can offer that route and an exit step for cases where the customer really does need an account.
+Getting there took a second pass. Our first version gave people two choices at the login block: sign in or stop. But think of someone with a question about their payment and no portal account. The supplier can still take the enquiry and have a colleague follow up.
 
-I find it useful to write those two confirmation screens before deciding which questions belong on each route. The account holder might need to see which contract they changed and when the new amount applies. The guest needs to know they've sent a request, whether the supplier will contact them and what they can do in the meantime. Sometimes there's no useful guest service to offer. A short explanation and somewhere relevant to go is a much more considerate ending than repeatedly presenting a sign-in screen.
+So we added guest steps for services that can offer that route, and an exit step for the ones that really do need an account.
 
-## Which person are we talking about?
+One habit helps me here: write the two confirmation screens before deciding the questions. The account holder might need to see which contract changed and when. The guest needs to know they've only sent a request and what happens next. If a guest reads that their payment changed while the service team expects an enquiry, that's going to be an awkward conversation.
 
-Energy forms can collect details for more than one person. An owner might be organising something for a tenant, for example. If the person completing the form creates an account halfway through, whose details should be associated with it? It's easy to read a field called “contact” in code and forget there might be two perfectly valid contacts in the same form.
+## The part I underestimated
 
-I wanted the person configuring the service to be able to reason about that choice. Someone with an active account and someone waiting for a confirmation can both reasonably tell the service team “I've signed up”. They need different instructions. This is exactly the kind of detail I want a colleague from the portal team to review while it's still a sketch. They see these transitions every day and can spot assumptions a Journey engineer might make about them.
+I thought single sign-on would mostly be about connecting the right login option. Then I followed the journey on a supplier's website. I'd answered some questions inside an embed, and signing in meant leaving that page. Where would I land? Would I recognise the form? Would I have to type everything again?
 
-A practical question for the author is where to place that first account-dependent question. Put the login block before the opening explanation and someone with no account has to make a decision with almost no information. Put all the questions up front and a person may spend five minutes answering them before discovering there's no route available to them. The right place is different for a general enquiry and a change to an existing contract.
+We designed the handover so someone who starts in an embed finishes on the Journey's own page after signing in. That gave us a predictable place to bring them back to, though we had to explain the change of page.
 
-One way to review the guest route is to ask a colleague from the service team to read the last screen. What would they expect to find in their queue afterwards? If they expect an enquiry but the customer has just been told their payment changed, the two of them are going to have a rather awkward conversation. That's a wording problem with a real consequence.
+It also needed people from other teams. The embed team could check where someone landed. Portal engineers could check the registration states, including the difference between an active account and one still waiting for confirmation. Someone who knew the service could tell us whether the supplier could deliver what the last screen promised. Forms can also hold two valid contacts, say an owner and a tenant, so whose account is it?
 
-## Coming back after single sign-on
-
-I thought adding single sign-on would mainly be about connecting the right login option. Then I followed the journey on a supplier's website. I'd already answered some questions, I was inside an embed, and signing in meant leaving that page. Where would I land afterwards? Would I recognise the form? Would I have to type everything again?
-
-We designed the handover so someone who starts in an embed can finish on the Journey's own page after sign-in. That gave us somewhere predictable to bring them back to. It also meant explaining the change of page and checking the answers they returned to, including which information belonged to the signed-in account. That work needed engineers who knew the portal as well as people who knew the Journey.
-
-My walkthrough for this has three starting points. Start on the supplier's public page, start in a portal where you're already signed in, then start again as someone who has only the letter that sent them to the website. For each one I write down what I expect to see before signing in, where I expect to return, and what the confirmation is allowed to say. I also try changing my mind at the login screen. A customer can discover halfway through that they don't have the information they need today.
-
-Writing down the route helped when I needed people from other teams to review it. The embed team could check where someone landed on the way back. The portal engineers could check the registration states. Someone who knew the service could read the confirmation and tell us whether the supplier could deliver what it said. Each person could contribute without having to understand every service behind the form.
-
-One utility went on to use authenticated Journeys for things like meter readings and payment changes. It could use the same Journey for a service on the website and in the portal. That was the part I wanted for the author from the beginning. When the instructions change, there's one place to edit them.
+Nobody had to understand every service behind the form. Writing the route down let each person check their part of it.

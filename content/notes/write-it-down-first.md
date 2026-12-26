@@ -16,41 +16,39 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-One of my proposals at epilot was for a CSS assistant inside Journey Builder. I had a problem I could describe, examples of customers asking for help and an idea for where the assistant should live. After review, we shelved it. I'm glad I wrote that one down. We eventually used some of the same work to solve the problem in a much smaller way.
+I wrote a proposal for a CSS assistant inside Journey Builder. We shelved it. I'm still glad I wrote it.
 
-An RFC is a request for comments. I write one when somebody else on the team knows part of the problem better than I do. For our Journey Builder checks, for example, I could have opened with the design of an issues panel. Describing a person deleting a question and leaving a rule pointing at it gave my colleagues a much better place to start. They could tell me whether they'd seen it happen.
+I'm a Senior Product Engineer at epilot, and the proposal had what I thought it needed: a problem I could describe, examples of customers asking for help and an idea for where the assistant should live.
 
-Writing the opening this way changes who can help. A backend engineer might know we already detect a broken reference when saving. A designer can ask whether the author would know which step to go back to. Someone who helps customers can say the question was deleted deliberately and the author just needs a way to remove its old rule. All three can contribute before we agree there should even be a panel.
+The customers asking for CSS had usually done a reasonable thing first. They'd looked at what the design editor could do, found a detail they couldn't get right and asked a colleague. An assistant in the editor meant designing and maintaining a whole new interface for them.
 
-I also put a sentence near the top saying what I need from the reader. “Can the old builder still read a Journey saved with this proposal?” gives the engineer maintaining it something concrete to investigate. “Please review the architecture” could mean an afternoon of work and still leave the most important question unanswered.
+When we reviewed it, the immediate need turned out to be smaller. Could the colleagues already answering those requests get a reliable answer without waiting for an engineer?
 
-## The short version I use
+The work wasn't wasted. Later, a colleague built a skill for that job and I worked on the next version. The examples from the proposal still applied, and by then we had real requests to try it against. I've [written about that skill](https://dev.to/epilot/you-should-skill-it-solving-a-year-old-css-bottleneck-with-an-ai-skill-2ioa) if you want the implementation.
 
-1. **What happened?** Pick one person, their task and the consequence. Include the workaround if there is one. It often explains why the problem has been tolerable until now.
-2. **What are we deciding?** Write down the smallest plausible change and another option you seriously considered. Sometimes the other option is improving the docs. Say what each one costs the person using it.
-3. **What am I unsure about?** Name the question and ask the person who can answer it. “Would this block someone from saving a working form?” gets me better feedback than “Any thoughts?”
-4. **How will we try it?** Say who can try the change first, what would persuade us to continue and what we'd do if we're wrong.
+## Why I write them
 
-For a small change, a few paragraphs will do. Take the question of what to do with an unfinished row in a dialog that generates an embed snippet. The options are to include it, discard it or ask the person to complete it. A compact note with an example of the generated result and the reason for our choice is enough. Nobody needs a long design history to work out why the Apply button isn't available yet.
+An RFC is a request for comments. I write one when someone else knows part of the problem better than I do.
 
-## When the change needs more space
+How I open it changes who can help. For our Journey Builder checks, I could have started with the design of an issues panel. Instead I described a person deleting a question and leaving a rule pointing at it. A backend engineer might know we already catch that on save. A designer can ask whether the author would know where to go. Someone in Customer Success can tell me whether they've seen it happen.
 
-A proposal that touches several teams or changes saved data deserves more room, because the person who has to undo it needs a credible plan. I usually put a short summary first and keep the implementation details further down. Somebody from Customer Success can question the scenario even if they never get as far as the data model.
+## What goes in
 
-I try to give the alternative a fair hearing. For a missing configuration reference, improving the help article is a real option. It costs much less than a panel. Its weakness is that the person who deleted the question may never know there's a reason to open the article. Writing that down tells a reviewer what evidence could change my mind. If they can show authors already look for help at precisely that point, my proposed solution has some work to do.
+1. **What happened?** One person, their task and the consequence. Include the workaround, because it often explains why the problem has been tolerable until now.
+2. **What are we deciding?** The smallest plausible change, plus one other option you seriously considered. Say what each costs the person using it.
+3. **What am I unsure about?** Name the question and ask the person who can answer it. “Would this block someone from saving a working form?” gets better feedback than “Any thoughts?”
+4. **How will we try it?** Who goes first, what would persuade us to continue and what we do if we're wrong.
 
-## Back to the CSS assistant
+A small change needs a few paragraphs. Something that touches several teams or changes saved data deserves more, because the person who has to undo it needs a credible plan.
 
-The customers asking for CSS had usually done a reasonable thing first. They'd looked at what the design editor could do, found a detail they couldn't quite get right and asked a colleague for help. Putting an assistant in the editor meant designing and maintaining a new interface for all of them. When we reviewed the proposal, the immediate need was smaller. Could the colleagues already answering those requests get a reliable answer without waiting for an engineer?
+## Give the other option a fair go
 
-The examples in the RFC were still worth keeping. To answer even one request properly, you need to know which design the customer uses, which selectors we maintain and what styles are in place already. Later, a colleague built a skill for that job and I worked on the next version. By then we had real requests to try it against. The [write-up about the CSS skill](https://dev.to/epilot/you-should-skill-it-solving-a-year-old-css-bottleneck-with-an-ai-skill-2ioa) has the implementation if you're interested.
+For that missing question, improving the help article is a real option. It costs much less than a new panel. Its weakness is that the person who deleted the question may never know there's a reason to open it.
 
-## What QA and Customer Success need afterwards
+Writing that down tells a reviewer what would change my mind. If they can show authors already look for help at exactly that point, my solution has some work to do.
 
-My testing runbook has a different reader. I give QA a starting configuration, the actions I'd take and something observable at the end. I especially want a place to collect results I didn't expect. For a missing question, try opening a Journey made before the new check existed, follow the warning, repair it, save and reopen. Can you tell the repair stuck? Getting halfway through writing that sequence has a habit of revealing a state my design forgot.
+## Put the decision at the top
 
-The release one-pager is for the colleague who has to explain the change to someone else. What's available today? Who gets it first? Does an existing customer need to update anything? A link to the new setting or a short example does more work there than a diagram of the services behind it. I like writing both documents while I can still change the feature. If a colleague can't follow the runbook without me on a call, that may be feedback about the product as much as the document.
+Once the discussion is over, I go back and write what we decided, and what would make us revisit it. One awkward workaround is one thing. Colleagues needing the same one across several customers is new evidence.
 
-I also try to record what would persuade us to revisit a decision. A workaround being occasionally inconvenient is one thing. Colleagues needing the same workaround across several customers is new evidence. Someone reading the document six months later should be able to tell which assumption to challenge without having been in the original discussion.
-
-Once the discussion is over, I go back and put the decision at the top. For the CSS assistant, “shelved” was worth writing down. The next person looking at the problem could see which part we'd decided against and which customer need was still there. I find that a much better starting point than hunting for the last reply in an old thread.
+For the CSS assistant, “shelved” was worth writing down. The next person could see what we'd decided against and which customer need was still open. That beats hunting for the last reply in an old thread.

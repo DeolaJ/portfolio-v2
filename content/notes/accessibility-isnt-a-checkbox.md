@@ -41,11 +41,11 @@ We also changed what happens when a modal closes. Focus goes back to the control
 
 We used lint rules to catch things like invalid roles in review and axe checks to catch issues in the rendered component. I like having both because they give fast feedback while the person who wrote the change still has the code open. I save the manual time for questions a passing test leaves unanswered. Would I know which field just failed? If I listen to the error by itself, do I know what I can enter instead?
 
-## Fix it where it starts
+## Working through an audit
 
-The same issue can show up on several steps because they use the same component. Fixing each page individually is a lot of work and leaves the next person free to build another page with the same problem. I group issues by the component or configuration that causes them, then check one complete task again after the fix.
+An audit report can be a bit intimidating on the first read. The same problem listed against several pages makes the work feel much bigger than it is. So I group findings by the component or configuration that causes them, fix it there, then check one complete task again. For each finding I want a step I can reproduce and a person who can act on it.
 
-For each one I want a reproducible step and a person who can act on it. For a shared control that means a small example the component team can run. For something introduced by the configuration it means showing the author exactly which setting to change and why.
+For a shared control that means a small example the component team can run. For something introduced by the configuration it means showing the author exactly which setting to change and why.
 
 That distinction helps with sequencing. Returning focus correctly in a shared dialog helps each block using it. Rewording an individual field might take the author a minute and make one live form easier to use that same day. There's no reason to make that person wait for the component work.
 

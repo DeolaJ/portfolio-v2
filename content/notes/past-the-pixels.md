@@ -39,7 +39,7 @@ The embedding work is a good example. I could write a component that rendered a 
 
 Working in other teams' services took some getting used to. The most productive reviews for me started with a small reproduction, the part of the code I'd followed and one assumption I needed the owner to check. That was also a much easier question for a busy teammate to answer than “Can you look at my feature?” Sometimes they'd point me to an existing API and save me building the whole thing twice.
 
-The on-call rotation taught me another part of the job. Where someone notices an error can tell me very little about where the fix belongs. I wrote [a separate note about being on call](/notes/notes-from-the-on-call-rotation).
+The on-call rotation taught me another part of the job. A customer once hit an error while creating a Journey from a blueprint. The cause was an organisation with no default design. Where they noticed the problem told me very little about where the fix belonged. I wrote [a separate note about following that request](/notes/notes-from-the-on-call-rotation).
 
 ## Where to start if you work in frontend
 

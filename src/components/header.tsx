@@ -64,10 +64,12 @@ const Header: FC<HeaderProps> = ({ title, subtitle, roles, imageLink, imgWidth, 
           variants={staggerMd}
           className="self-center py-6 text-center md:text-left md:col-start-1 md:col-end-4">
           <SectionTitle>{title}</SectionTitle>
-          <SplitWords
-            text={subtitle}
-            className="mb-4 text-4xl md:text-5xl lg:text-6xl md:leading-tight"
-          />
+          <motion.h2
+            variants={fadeInUp}
+            transition={{ delay: 0.3 }}
+            className="mb-4 text-4xl md:text-5xl lg:text-6xl">
+            {subtitle}
+          </motion.h2>
           <motion.p variants={fadeInUp} transition={{ delay: 0.3 }} className="mb-4 font-semibold">
             {roles}
           </motion.p>

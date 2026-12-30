@@ -18,54 +18,46 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-I once helped ship a check in epilot's Journey Builder that did such a good job of spotting a problem that someone couldn't save their work. 😅 They'd opened a live form to make an edit. The trouble started when our new check decided the form they'd been using all along was too risky to save.
+I once helped ship a check that was so good at spotting a problem that someone couldn't save their work 😅
 
-A Journey is a flow an energy supplier builds for its customers, like submitting a meter reading. The author can put a submit button on more than one path. Our check noticed that two buttons could be reached. That was worth pointing out, but we had no way of knowing which button, if either, the author wanted to remove.
+The check was for epilot Journeys, the step-by-step online services energy suppliers build for their customers. It noticed something risky in a customer's live Journey and blocked saving. We couldn't know how they wanted it fixed. We changed it to a warning.
 
-We changed that check to a warning. The interesting bit for me was that the code had found exactly what we asked it to find. I had more work to do on the question we asked afterwards. Did finding this give us enough information to stop someone?
-
-I think about that customer when I decide whether my part of a feature is done. The check worked, the message appeared, and they were still sitting there unable to save. Over time I've picked up a few habits for catching that gap earlier. Here are nine I use in my work at epilot.
+The code had done exactly what we asked. I had asked the wrong question. So when I decide whether something is done, I think about that customer. Here are nine habits I use.
 
 ## Follow the feature across teams
 
-When we added sign-in partway through a public Journey, the interesting decisions sat between the form, the site hosting it and the portal somebody signs in to. I wrote down one person's trip through all three and asked the engineers who knew those systems to check it. That gave me somewhere to take the work when it crossed a team boundary. An engineer could correct my understanding of their part without having to adopt the entire feature.
+When we added sign-in partway through a Journey, the interesting decisions sat between my team handling Journey embeds and the team responsible for the end customer portal. I wrote down one person's trip through both and asked each to check their part.
 
 ## Write down the next action
 
-When I write a proposal, I like to finish the sentence “Once this ships, someone can…” For this feature, finishing it with “see a list of issues” would have been easy. “Find the missing field, repair it and carry on editing” gave me a much better idea of what to build. It also gave QA something they could try.
+I finish the sentence “Once this ships, someone can…” “See a list of issues” is easy to write. “Find the missing field, fix it and carry on” is much better to build.
 
-For a larger change I try to do this while there are still several options on the table. An RFC is much less helpful to a reviewer if by the time they get it I've already spent a week building the panel I'm asking them to question.
+## Fix it everywhere it can happen
 
-## Fix the problem in every place it can happen
-
-A Journey can be edited through the builder or saved through the API. Putting all our checks in a React component would have helped the person with the editor open and left another caller free to save the same broken reference. We shared the checks, then let the interface decide which findings to show an author. I like a fix where the next integration gets the benefit without having to know the history of the original ticket.
+If something can be saved in our editor or through our API, a fix on one screen is only half a fix.
 
 ## Keep the original request
 
-When someone asks me for a CSS selector, I can usually give them one. I also write down what they wanted to change. A handful of different snippets can be the same request in disguise. Once we saw people repeatedly asking about input appearance, focus colours and button states, we had much better candidates for design settings. The best outcome for a colleague who just wants a filled input is being able to choose one the next time without asking me.
+A handful of different styling questions can be the same request in disguise. Spot it, and you can turn it into a setting people change themselves.
 
 ## Check what produced the number
 
-A chart moving the way I hoped is the one I most want to check. Before I use it to explain a change in customer behaviour, I try an action I know should count and follow where it went. If something has quietly stopped reporting, the people behind it still deserve to be counted.
+A chart moving the way I hoped is the one I most want to check. If something has quietly stopped reporting, the people behind it still deserve to be counted.
 
 ## Give yourself a way back
 
-I like to pick an existing setup and try the change there. A brand-new Journey is a lovely place to test because everything is where you put it five minutes ago. An old one has renamed steps, workarounds and choices made by people who have since left the team. That's where I learn what I've accidentally asked customers to do.
-
-For changes that write to saved content, I go one step further. Open that older Journey, edit it using the new feature, turn the feature off and open the result again. Can the old version still read the work the customer did five minutes ago? I want to know that before asking the next group of customers to try it.
+New setups are lovely to test because everything is where you put it five minutes ago. Old ones have history. Open one, use the new feature, switch it off and check the old version can still read the work.
 
 ## Go back to the colleague who raised it
 
-For a colleague in Customer Success, the useful part of a release note is often one paragraph. When will a customer see the warning and how do they get back to the field? I try the steps as I write them. If I have to hunt for the field myself, I can still fix the link before someone has to talk a customer through it.
+For Customer Success, one paragraph is often enough: when will a customer see this, and what should they do? I try the steps as I write them.
 
-The exchange works particularly well for me as a remote engineer. A colleague who heard the original request can tell me where my example differs from the customer's setup. If I can, I give them a way to try that exact setup and tell me what happens. It beats asking whether the feature “looks good”.
+## Make a mistake on purpose
 
-## Make a mistake in the form
-
-I like to try a form once with a keyboard and get something wrong on purpose. Where does focus go? Does the error tell me what to change? A missing accessible name in a shared component deserves a test there. Getting back to the right field after submitting a whole form deserves a test in the form. Which layer should own the fix becomes much easier to answer once I've tried the task as the person who has to recover from the mistake.
+Get something wrong using only a keyboard. Does the message tell you what to change? Can you get back to it?
 
 ## Use the agent, then read the change
 
-A coding agent can trace a path across an unfamiliar service for me, draft a test or help turn a set of design references into useful CSS. I still need to know which selector we promise to support and whether the test covers a customer opening an old configuration. I'll often try a case I never included in the prompt. It's a good way to discover whether I understand the change well enough to put my name on it.
+An AI coding agent can trace a path through an unfamiliar service or draft a test. I still try a case I never mentioned. It's a good way to find out whether I understand the change well enough to put my name on it.
 
-The question I come back to is quite ordinary. Can the person who asked for this now do the thing they came to do? For the customer at the beginning of this note, the answer only became yes when we let them save the form. That's the point I'd call the feature done.
+The question I come back to is ordinary. Can the person who asked for this now do what they came to do?

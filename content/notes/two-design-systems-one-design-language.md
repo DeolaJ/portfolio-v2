@@ -1,15 +1,14 @@
 ---
-title: When the portal and the form feel like two different products
-subtitle: What building Concorde taught me about changing the design of a Journey a customer already uses.
+title: When the portal and the Journey feel like two different products
+subtitle: What building one design system taught me about introducing another.
 slug: two-design-systems-one-design-language
 publishedAt: '2026-11-29'
 author: Adeola Adeyemo
 series: Building Journeys
 tags:
   - Design Systems
-  - Frontend Architecture
+  - Architecture
   - Rollouts
-  - CSS
 imageLink: /notes/covers/two-design-systems-one-design-language.webp
 imageAlt: Blue and terracotta roof tiles meet along the same row.
 imageWidth: 1200
@@ -17,52 +16,30 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-I led the redesign of the component library we use for Journeys at epilot. Some time later I found myself writing a proposal for those same forms to use the portal's design system. I admit that felt a little odd. We'd put a lot of work into Concorde. Then you open a Journey inside a portal and it's quite obvious why anyone reporting a move would wonder whether they'd landed on a different website.
+I led the redesign of the building blocks behind epilot Journeys. Later I wrote a proposal for those same Journeys to use a different design system. I admit that felt a little odd.
 
-The portal uses Spark. Journeys use Concorde. Each library can give you a perfectly consistent set of buttons, fields and menus on its own. The interesting problem for us was the moment a customer clicked from one into the other. Even with the supplier's logo in both places, the spacing, controls and dark theme could change between one step of the task and the next.
+Some context. Journeys are the step-by-step online services energy suppliers offer their customers. Their look comes from Concorde, our component library (a shared set of buttons, fields and menus). The end customer portal, where people sign in to see their account, uses another one called Spark.
 
-## What building Concorde taught me
+Each is consistent on its own. But someone clicking from the portal into a Journey could reasonably wonder whether they had landed on a different website.
 
-When we moved Journeys away from Material UI, we started with a product tile for the Recommended Product feature. That gave us a reason to build the first buttons, cards and inputs and see them used in a real release. We styled the pieces with CSS Modules and used CSS variables for the choices a customer could change in their design.
+## Letting go of my own work
 
-Then we got to components like the date picker and autocomplete. Writing all the keyboard behaviour ourselves was a bigger commitment than writing a button. We ended up using Radix primitives and MUI Base where they helped. Our autocomplete, for example, used MUI Base to handle the options while we supplied the input and menu. I wrote about that decision in [the Concorde article](https://dev.to/epilot/building-a-scalable-react-component-library-lessons-from-concorde-elements-kdi).
+It was easy to feel protective of Concorde. We had put a lot into making dark mode, brand colours and keyboard behaviour work together.
 
-It was easy to feel protective of that work. We'd spent time making dark mode, theming and component behaviour work together. But the household reporting a move has no investment in our choice of React components. They've just spent several minutes learning what a primary action looks like in the portal. If the form opens and gives the same visual treatment to something else, our internal consistency hasn't helped them very much.
+But someone reporting a house move doesn't care which library we chose. They've just spent several minutes learning what the main button looks like in the portal. If the Journey styles it differently, our internal consistency hasn't helped them.
 
-There's a less obvious version of the same problem. I can make a portal button and a Journey button look identical in a screenshot by giving both the same colour today. If one reads the organisation's current design and the other reads an older copy of the setting, the next brand edit will pull them apart again. A visual review on the day we ship won't catch that.
+## Share the behaviour, change the look
 
-## One address block, two designs
+I started with one example: the address block. In the portal it should look different, yet read the same saved address, show the same error and update the same answers.
 
-For the portal work, I started with an address block. If it needs a new appearance inside a portal, it should still read the same saved address, show the same required-field error and update the same Journey state. Copying the whole block to change its inputs would give us two implementations to maintain the next time address validation changes.
+Copying the whole block to restyle it would leave us two versions to fix every time address checks changed. So the direction I proposed was to keep one set of behaviour and swap the presentation.
 
-The direction I proposed was to share those behaviours and choose the presentation for a Journey. There's a dependency below the components too. If the portal reads the brand colour from one setting and the form reads an older copy, improving the Button component won't make the colours agree. Colleagues on the portal side worked through how both could read the same versioned design data.
+The same goes for brand settings. If the portal reads a supplier's colour from one place and the Journey reads an older copy elsewhere, the next brand change will pull them apart again. Colleagues in the team responsible for the end customer portal worked through how both could read the same design settings.
 
-Here's a sketch I use to explain the idea.
+## Customers have already built on this
 
-```js
-const exampleDesign = {
-  version: 1,
-  colors: { primary: { light: '#0b6e4f' } },
-  typography: { body: { family: 'Inter' } },
-  shape: { radius: 'medium' },
-  journey: { customCss: '...' },
-};
-```
+Agencies have written their own styling for existing Journeys. It may look like an implementation detail to us, but they've shipped against it. I want an author to be able to preview the new design, try their existing styles and choose when to switch.
 
-The version tells a reader which shape it has been handed. The colours and typography give both renderers a common input. The Journey-specific section gives something like an agency stylesheet somewhere to live without making every product interpret it. A portal and a Journey can make different component choices and still agree on what the supplier's primary colour is.
+One test I'd include: start a Journey, make a deliberate mistake, switch the design and carry on with a keyboard. The error should still belong to the same field, and Continue should still take you to the same step.
 
-On the address block, I'd keep one place that interprets the stored value, runs the relevant checks and sends the updated answer to Journey state. Each presentation can decide how to arrange the labels, suggestions and error message. If changing the border on the portal version requires copying how the postcode is saved, something has leaked across that boundary. A useful test is to enter an address in one presentation and reopen it in the other. Are the answers and validation state still intelligible?
-
-The other people I have to consider are the agencies that wrote styles for existing Journeys. A documented CSS class may look like a detail of our implementation, but they've already shipped against it. I want an author to be able to preview a different design, try an existing stylesheet and choose when to switch.
-
-## What happens to an agency's CSS?
-
-Suppose an agency styled the submit button on a live Journey last year. Today a Journey author wants to see how that form looks in the portal's design. They might have permission to change the Journey and no idea who wrote the CSS. I'd like previewing the new presentation to leave them free to go back and compare. Rewriting the agency's stylesheet at the same time would make it much harder to diagnose a difference or undo the experiment.
-
-I would try the stock design first, then the customer's stylesheet, then the same form embedded on their own website. Those are three separate questions. Can we render the same Journey in the second design? Do the supported styling hooks still reach the parts the agency needs? How does that result fit the surrounding site? A portal we control is a sensible place to start testing. Somebody else's carefully branded website deserves its own check before they opt in.
-
-One thing I'd include in a review is an already-started form. Make a deliberate error, switch the design in a test environment, and check the next action with a keyboard. The error should still belong to the same field. The Continue button should still take you to the same step. That's the kind of continuity I care about more than whether the two screenshots line up to the pixel.
-
-The [public styling guide for Spark](https://docs.epilot.io/docs/journeys/spark-custom-css/) shows how selectors for both designs can live in the same stylesheet.
-
-I'm still proud of Concorde. It gave us practical experience with theming, keyboard interactions and the styles customers depend on. I was able to bring all of that into the proposal for Spark, including the parts I'd be careful about changing a second time. And if someone can move from the portal into their form without wondering where they've landed, I'll be quite happy for them to miss the change altogether.
+I'm still proud of Concorde. It taught us what customers depend on, and I brought all of that into the proposal, including what to be careful about changing a second time. And if people move from the portal into a Journey without noticing anything, I'll be very happy.

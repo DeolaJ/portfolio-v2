@@ -1,11 +1,12 @@
 ---
-title: What I put in an RFC before I open the editor
-subtitle: A practical way to invite feedback while a decision is still easy to change.
+title: I shelved my own AI assistant, and I’m glad I built it
+subtitle: How I write proposals so people can disagree while changing course is still cheap.
 slug: write-it-down-first
 publishedAt: '2026-11-26'
 author: Adeola Adeyemo
 series: How I Work
 tags:
+  - AI
   - Writing
   - Product Engineering
   - Engineering Culture
@@ -16,39 +17,31 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-I wrote a proposal for a CSS assistant inside Journey Builder. We shelved it. I'm still glad I wrote it.
+I built a working AI assistant, wrote the proposal for putting it in our product, and then we shelved it. I'm still glad I did all of it.
 
-I'm a Senior Product Engineer at epilot, and the proposal had what I thought it needed: a problem I could describe, examples of customers asking for help and an idea for where the assistant should live.
+The problem was real. Customers wanted to adjust how their Journeys looked (Journeys are the step-by-step online services energy suppliers build with epilot), and many of those questions ended up with engineers. My idea was an assistant inside our editor that would write the styling code for them.
 
-The customers asking for CSS had usually done a reasonable thing first. They'd looked at what the design editor could do, found a detail they couldn't get right and asked a colleague. An assistant in the editor meant designing and maintaining a whole new interface for them.
+When we reviewed it, the question changed. A new assistant meant a new interface to design, run and pay for. The immediate need was smaller: could the colleagues already answering those requests get a reliable answer without waiting for an engineer?
 
-When we reviewed it, the immediate need turned out to be smaller. Could the colleagues already answering those requests get a reliable answer without waiting for an engineer?
+Later, a colleague built a skill for that job (a set of instructions and reference material an AI loads for one kind of task), and I worked on the next version. The examples from my proposal still applied. As I wrote [at the time](https://dev.to/epilot/you-should-skill-it-solving-a-year-old-css-bottleneck-with-an-ai-skill-2ioa): a year earlier the answer looked like a separate product, and now it was a Markdown file, a plain text document.
 
-The work wasn't wasted. Later, a colleague built a skill for that job and I worked on the next version. The examples from the proposal still applied, and by then we had real requests to try it against. I've [written about that skill](https://dev.to/epilot/you-should-skill-it-solving-a-year-old-css-bottleneck-with-an-ai-skill-2ioa) if you want the implementation.
+## Why I write proposals
 
-## Why I write them
+We call them RFCs, short for request for comments. I write one when someone else knows part of the problem better than I do.
 
-An RFC is a request for comments. I write one when someone else knows part of the problem better than I do.
-
-How I open it changes who can help. For our Journey Builder checks, I could have started with the design of an issues panel. Instead I described a person deleting a question and leaving a rule pointing at it. A backend engineer might know we already catch that on save. A designer can ask whether the author would know where to go. Someone in Customer Success can tell me whether they've seen it happen.
+How I open it changes who can help. When we planned checks that warn people about mistakes in their Journeys, I could have started with a design for a panel. Instead I described a person deleting a question while a rule still depended on it. An engineer might know we already catch that somewhere. A designer can ask whether the author would know where to go. Someone in Customer Success can tell me whether they've seen it happen.
 
 ## What goes in
 
-1. **What happened?** One person, their task and the consequence. Include the workaround, because it often explains why the problem has been tolerable until now.
-2. **What are we deciding?** The smallest plausible change, plus one other option you seriously considered. Say what each costs the person using it.
-3. **What am I unsure about?** Name the question and ask the person who can answer it. “Would this block someone from saving a working form?” gets better feedback than “Any thoughts?”
+1. **What happened?** One person, their task and the consequence. Include the workaround, because it often explains why nobody has fixed it yet.
+2. **What are we deciding?** The smallest useful change, plus one other option you seriously considered. Say what each costs the person using it.
+3. **What am I unsure about?** Name the question and ask the person who can answer it. “Would this stop someone from saving?” gets better feedback than “Any thoughts?”
 4. **How will we try it?** Who goes first, what would persuade us to continue and what we do if we're wrong.
 
 A small change needs a few paragraphs. Something that touches several teams or changes saved data deserves more, because the person who has to undo it needs a credible plan.
 
-## Give the other option a fair go
-
-For that missing question, improving the help article is a real option. It costs much less than a new panel. Its weakness is that the person who deleted the question may never know there's a reason to open it.
-
-Writing that down tells a reviewer what would change my mind. If they can show authors already look for help at exactly that point, my solution has some work to do.
-
 ## Put the decision at the top
 
-Once the discussion is over, I go back and write what we decided, and what would make us revisit it. One awkward workaround is one thing. Colleagues needing the same one across several customers is new evidence.
+Once the discussion is over, I write what we decided and what would make us revisit it. For the assistant, “shelved” was worth recording. The next person could see what we had decided against and which customer need was still open.
 
-For the CSS assistant, “shelved” was worth writing down. The next person could see what we'd decided against and which customer need was still open. That beats hunting for the last reply in an old thread.
+That beats hunting for the last reply in an old thread.

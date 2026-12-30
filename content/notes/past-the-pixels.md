@@ -1,11 +1,12 @@
 ---
 title: How my frontend work grew into product engineering
-subtitle: From learning CSS for a university idea to owning the editor, API and rollout of a feature at epilot.
+subtitle: From a university idea to owning features, APIs and AI tools at epilot.
 slug: past-the-pixels
 publishedAt: '2026-12-12'
 author: Adeola Adeyemo
 series: How I Work
 tags:
+  - AI
   - Career
   - Product Engineering
   - Customer Empathy
@@ -19,38 +20,30 @@ backdropColor: rgba(30, 28, 32, 0.18)
 
 I started coding in 2015 because my university friends and I had big ideas and nobody to build them.
 
-We wanted to make a social e-commerce platform. I took to HTML and CSS quickly, because I could change a design and see it straight away. JavaScript and I needed longer to become friends. That's [a story of its own](https://deolaj.com/notes/how-i-dealt-with-impostor-syndrome-as-a-front-end-engineer).
+We wanted to make a social shopping platform. I took to the visual side quickly, because I could change something and see it straight away. JavaScript and I needed longer to become friends. That's [a story of its own](https://deolaj.com/notes/how-i-dealt-with-impostor-syndrome-as-a-front-end-engineer).
 
-Today I'm a Senior Product Engineer at epilot. I still draw, and I still love the moment something I've pictured looks right in the browser. So talking about “leaving frontend” feels strange. That part is very much alive.
+Today I'm a Senior Product Engineer at epilot. I still draw, and I share comic templates on [Balloon Comics](https://ballooncomics.com). That creative streak follows me into product work: I like picturing how something should feel, then working out what it takes.
 
 ## The early years
 
-I did a four-month remote internship in 2017 and started working professionally in November 2018. In my first frontend role I owned both the interface design and the code, which was exciting and honestly a lot.
+I did a four-month remote internship in 2017 and started working professionally in November 2018. In my first frontend role I owned both the design and the code, which was exciting and honestly a lot.
 
-Talking to other developers helped. So did mentoring, because explaining something meant I had to understand it properly. I started in my fourth year at university, and by 2022 I'd had about 10 mentees.
+Talking to other developers helped. So did mentoring, because explaining something meant I had to understand it properly. I started in my fourth year at university, and by 2022 I had about 10 mentees.
 
-At Formplus I worked on a PDF builder, which meant thinking about two people: one arranging the fields, and another filling in the document. I keep meeting versions of them. At epilot, an energy supplier builds a Journey, and a household uses it to do something like report a meter reading. A pleasant editor is only half of it.
+At Formplus I worked on a PDF builder, which meant thinking about two people: one arranging the fields, another filling in the document. I keep meeting versions of them. At epilot, an energy supplier builds a Journey (a step-by-step online service) and a household uses it to do something like report a meter reading.
 
 ## One layer at a time
 
-My first changes at epilot were small: two columns for a list in a paragraph block, how nested lists rendered and a shared Chip component. The difference from my early CSS days was that utilities would put their own content into those components long after I'd moved on.
+My first changes at epilot were small pieces of the interface. Then came validation rules, which let a supplier say what a valid account number looks like. I built the API and the screen for managing rules, and a teammate handled the rule format and tracking where each one is used.
 
-Then came validation rules. Someone had to decide how a supplier would describe a rule, where to save it and what happens when a second form uses it. I built the API and the rule management interface, and a teammate handled the condition format and usage tracking. I wrote about that in [my note on validation rules](/notes/let-customers-define-valid).
+Later came our embedding toolkit. Showing a Journey nicely on our own page wasn't enough. Whoever installed it on a supplier's website needed a package, an example that matched their setup and a safe way to update it.
 
-I didn't wake up one morning with new skills. I had a feature I wanted to see through, and a good reason to learn enough about the next layer to make a call there.
+On call taught me another part of the job. A customer once hit an error while creating a Journey from a blueprint, one of our ready-made starting points. The cause was an organisation with no default design. Where they noticed the problem told me very little about where the fix belonged. I wrote about [following that request](/notes/notes-from-the-on-call-rotation).
 
-## Past the component
+## And then AI
 
-With our embed SDK, rendering a Journey nicely on our own page wasn't enough. Whoever installed it on a supplier's website needed a package, an example that matched their setup and a sensible way to update it.
+I built a working AI assistant for styling requests, then [shelved it](/notes/write-it-down-first) because a whole new product was too much for the problem. Later I helped turn the same knowledge into an AI skill that colleagues outside engineering can use. These days AI coding agents are [part of how I work](/notes/pair-programming-with-agents).
 
-Working in other teams' services took some getting used to. My best reviews started with a small reproduction, the code I'd followed and one assumption I needed the owner to check. That's much easier to answer than “Can you look at my feature?”
+I didn't wake up one morning with a new set of skills. I had features I wanted to see through, and a good reason to learn the next layer well enough to make a call there.
 
-On call taught me another part of the job. A customer once hit an error while creating a Journey from a blueprint. The cause was an organisation with no default design. Where they noticed the problem told me very little about where the fix belonged. I wrote about [following that request](/notes/notes-from-the-on-call-rotation).
-
-## If you're making the same move
-
-Start with a feature you already know well. Follow one value from the field where someone types it to where it's used, then ask someone who's helped a customer with it what you missed.
-
-And write the short customer explanation before you build. Who needs this? What can they do now? What happens to something they set up last year? Imagining a colleague demoing my answer has caught more than one gap for me.
-
-I'm comfortable calling myself a product engineer now. I also still fuss over spacing. Owning more of the work just means I can follow an interaction all the way to the person using it.
+If you're making the same move, start with a feature you already know. Follow one value from where someone types it to where it gets used. Then ask someone who has helped a customer with it what you missed.

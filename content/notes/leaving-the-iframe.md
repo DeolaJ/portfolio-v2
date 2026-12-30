@@ -1,16 +1,16 @@
 ---
 title: What I learned building an SDK for other people’s websites
-subtitle: Why epilot’s Journey Embed SDK supports both an iframe and a web component.
+subtitle: Why our toolkit gives customers two ways to put a Journey on their website.
 slug: leaving-the-iframe
 publishedAt: '2026-11-18'
 author: Adeola Adeyemo
 series: Building Journeys
 tags:
+  - APIs
   - Web Components
-  - Frontend Architecture
+  - Architecture
   - Developer Experience
   - Product Engineering
-  - CSS
 imageLink: /notes/covers/leaving-the-iframe.webp
 imageAlt: An open steel window frames a green courtyard.
 imageWidth: 1200
@@ -18,61 +18,38 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-Try filling in a form inside an iframe on your phone. What's scrolling, the form or the page?
+Try filling something in inside an iframe on your phone. What's scrolling, the thing you're filling in or the page around it?
 
-I'm a Senior Product Engineer at epilot, and I worked on the SDK energy suppliers use to put our Journeys on their websites. In our own preview a Journey gets all the space it needs. On a supplier's site it might sit under a sticky header, in a narrow column or behind a button that opens an overlay.
+An iframe is a window into another web page. It's how many energy suppliers put our Journeys (step-by-step online services, like signing up for a tariff) on their own websites. I'm a Senior Product Engineer at epilot, and I worked on the SDK, the small toolkit developers use to do that.
 
 ## What the iframe gets right
 
-An iframe gives the form its own document. If the host site's stylesheet changes every button on the page, I want that boundary! There's also value in upgrading an existing embed without asking the agency that built the website to redesign anything.
+The Journey is walled off. If the supplier's website styles every button bright pink, the Journey doesn't notice. We can also improve it without asking the agency that built the website to redesign anything.
 
-The awkward part is that the page and the form have to agree on height and scrolling. A popup near the bottom of a step doesn't know the parent page has a sticky header, or that the phone keyboard just took up half the screen. A taller iframe might fix one screenshot and leave empty space on every shorter step.
+The awkward part is that the two pages have to agree on height and scrolling. A popup near the bottom of a step doesn't know the website has a header stuck to the top, or that the phone keyboard just took half the screen. Nobody sending a meter reading cares who owns the second scrollbar.
 
-Nobody filling in a meter reading is thinking about who owns the second scrollbar.
+## A second way in
 
-## A second way to render the same Journey
+We added a web component, which places the Journey directly in the supplier's page instead of behind a window. It can fit the layout around it and use the styling choices we expose. The trade-off is that the wall is thinner: other code running on that page can reach the Journey too.
 
-We added a web component that lives in the host page. The form can take part in the layout around it, and a shadow root scopes the Journey's styles. It keeps styles apart, not scripts. Whatever runs on the host page can still reach the form.
-
-I didn't want agencies to learn a second API, so we kept one SDK for both.
+I didn't want developers to learn a second toolkit, so both work through the same one.
 
 ```js
 $epilot.embed('YOUR_JOURNEY_ID').asWebComponent().mode('inline').append('#journey');
 ```
 
-Swap in `asIframe()` and the rest stays the same, so people can try both on _their_ page before deciding. The [SDK guide](https://docs.epilot.io/docs/journeys/sdk/) has both.
+Swap `asWebComponent()` for `asIframe()` and the rest stays the same, so people can try both on _their_ page before deciding. The [SDK guide](https://docs.epilot.io/docs/journeys/sdk/) has both.
 
-## The CSS that stopped applying
+## The styles that stopped applying
 
-This one stuck with me. In an iframe, an agency can put colour variables on `:root` and expect the whole Journey to pick them up. Move that stylesheet into a shadow tree and `:root` no longer points at the element they were trying to style.
+This one stuck with me. Agencies had already written code to set their brand colours. In the new version, some of it no longer applied, because the Journey didn't have a page of its own any more.
 
-So inside the shadow root, rules written for the document root now also match the element hosting the Journey.
+Their code was fine. We had changed where it ran. So we made the new version read it the same way, and now I always include an already styled Journey when I test a change like this.
 
-```css
-/* Written for the iframe (simplified) */
-:root {
-  --brand-color: #00563f;
-}
+## Think about who installs it
 
-/* What ends up inside the shadow root (simplified) */
-:root,
-:host {
-  --brand-color: #00563f;
-}
-```
+The person who knows which Journey to use often isn't the person who can update the website. So we made the builder generate the few lines of code to paste. “Put this below the tariff table” now comes with something an agency can simply try.
 
-The stylesheet was fine. We'd changed where it ran. Our default design could look perfect and a customer's sign-up page could still lose its colours. Now I include an already styled design whenever I test a renderer change.
+Those snippets live for years, long after whoever pasted them has moved on. For me that's a reason to keep supporting the iframe, and to make the new way something a website owner chooses. An update shouldn't quietly change how their page works.
 
-## The person installing it
-
-The person who knows which Journey to embed often isn't the person who can deploy the website. So we published the SDK as a package, made it usable from a script tag and had the builder generate the snippet. “Put this Journey inline below the tariff table” now comes with something an agency can try, and it's clearer what belongs to the site and what belongs to the form.
-
-Snippets also live for years, long after whoever installed them has moved on. For me that's a reason to keep supporting the iframe, and to make the new behaviour something a site owner chooses to try. A package upgrade shouldn't quietly turn an iframe embed into part of the host page.
-
-## How I test it
-
-Same Journey, same page, same starting values, once per renderer. Open a conditional section and a dialog, press Escape, check where focus goes and let an error message wrap on a phone. Give the page an opinionated button style and a sticky header too.
-
-It's a small setup, and you find out quickly whether someone can reach Continue. I wish more of my early previews had looked like that page.
-
-For the data side, I wrote about [prefilling forms](/notes/never-key-on-a-label) separately.
+My tip if you build something like this: test it on your phone, on a page with a stuck header and loud button styles. I wish more of my early previews had looked like that.

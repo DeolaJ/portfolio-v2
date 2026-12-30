@@ -1,6 +1,6 @@
 ---
-title: Can you finish the form with a keyboard?
-subtitle: How I test accessibility in a product where someone else writes the questions.
+title: Can you finish a Journey with only a keyboard?
+subtitle: How I test accessibility when our customers write the questions.
 slug: accessibility-isnt-a-checkbox
 publishedAt: '2026-11-27'
 author: Adeola Adeyemo
@@ -17,38 +17,36 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-Try this on a form you built. Pick a date without using your mouse. Now open the calendar again, change your mind and press Escape. Where are you? If you have to look around the page to find the focus outline, imagine doing the same thing without being able to see the page at all.
+Try this on something you built. Pick a date without using your mouse. Open the calendar again, change your mind and press Escape. Where are you now?
 
-I work on Journeys at epilot. We build the date picker, the address inputs and the other pieces of the form. Someone at an energy supplier decides what to call them, the order they appear in and how they fit together. The person reporting a move or choosing a tariff experiences all of those decisions at once.
+I work on epilot Journeys, the step-by-step online services energy suppliers give their customers. We build the pieces, like date pickers and address fields. The supplier writes the questions and decides how they fit together. The person reporting a house move experiences all of those decisions at once.
 
-## Start with one field
+## One fix, or a hundred
 
-I started with the shared inputs. An address block and a contact block can use the same text field, so a mistake in that component turns up in several places. Take an email field in an error state. I want to be able to hear which field failed, what I need to correct and whether the error has cleared when I try again.
+The same text input appears all over a Journey, so a mistake in it shows up everywhere. So does a fix. I started with these shared pieces and checked them at three levels.
 
-There are two people I have to think about when I change a field like this. One is configuring it in Journey Builder, usually alongside several other fields. The other is trying to finish an errand with whatever the author chose. An accessible date picker helps them both. It still can't tell the second person whether “Date” means the day they're moving out or the day they want the new supply to start. That's information we need to make easy for the first person to provide.
+Does the error message belong to the right field? Does that still work when a supplier writes their own label? And after pressing Continue, can someone find the problem and carry on?
 
-I found it helpful to follow the issue upwards through the [component library we built](https://dev.to/epilot/building-a-scalable-react-component-library-lessons-from-concorde-elements-kdi). Take a field that visually shows an error. At the component level, can the control identify the message that belongs to it? At the block level, does that message survive when the author supplies a custom label? At the Journey level, can someone who pressed Continue find the field and recover? I can fix the first problem once, but I need all three views to know the person can finish.
-
-For our components we used lint rules to catch things like invalid roles in review, plus automated axe checks and interaction tests. An automated check can tell me that a control has no accessible name. An interaction test can open a dialog, press Escape and assert that focus returns to the button that opened it. Neither can tell me whether “Select” is a helpful name for each of four different controls on the same step. I like the fast feedback while the person who wrote the change still has the code open. I save the manual time for questions a passing test leaves unanswered. Would I know which field just failed? If I listen to the error by itself, do I know what I can enter instead?
-
-When I'm unsure about calendar interactions, I like to compare them with the worked example in the [W3C date picker guide](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/). Then I try the actual Journey with a keyboard and a screen reader. Knowing what should happen makes it much easier to hear the moment something goes missing.
+I can fix the first once, but I need all three to know a person can finish.
 
 ## What I hear with a screen reader
 
-Take a toggle switch. I can usually tell what it does by looking at the text beside it. A screen reader announcing “switch, off” leaves out the one detail I need. What did I just turn off? We fixed the accessible names on our switches so the label and the state could be heard together.
+A screen reader reads the page aloud. Take an on/off switch. Looking at it, I can see what it controls from the text beside it. Hearing “switch, off” leaves out the one thing I need. What did I just turn off? We fixed that, so the name and the state are read together.
 
-We also changed what happens when a modal closes. Focus goes back to the control that opened it. An interaction test for a date picker can start at the calendar button, press Enter, choose a date and close the dialog. Then press Tab once more. If you land in the site navigation, you got your date but lost your place. It's worth trying Escape as well because cancelling can take a different path through the code.
+We also changed what happens when a popup closes. You now land back on the button that opened it. Otherwise you might get your date and lose your place.
+
+Automated checks help while the code is still fresh: they can tell me a control has no name at all. They can't tell me whether “Select” is a helpful name for four different controls on one step. That takes a person trying the thing.
 
 ## Working through an audit
 
-An audit report can be a bit intimidating on the first read. The same problem listed against several pages makes the work feel much bigger than it is. So I group findings by the component or configuration that causes them, fix it there, then check one complete task again. For each finding I want a step I can reproduce and a person who can act on it.
+An audit report can be a bit intimidating on the first read. The same problem listed against several pages makes the work feel much bigger than it is.
 
-For a shared control that means a small example the component team can run. For something introduced by the configuration it means showing the author exactly which setting to change and why.
+So I group findings by what causes them, fix it there, then check one complete task again. For each finding I want a step I can reproduce and a person who can act on it. Some belong to the team that owns the shared component. Others only need a setting changed, and there's no reason for that person to wait for the engineering work.
 
-That distinction helps with sequencing. Returning focus correctly in a shared dialog helps each block using it. Rewording an individual field might take the author a minute and make one live form easier to use that same day. There's no reason to make that person wait for the component work.
+## It's a product problem too
 
-Some fixes belonged in the builder itself. A component can connect an input to its label correctly and still be given an unhelpful label by its author. That's a reason to improve the default and the guidance we give people configuring the form.
+A component can be built perfectly and still be given an unhelpful label. That's a reason to improve our defaults and the guidance in the editor, so the accessible choice is the easy one.
 
-I try to bring a designer into the interaction as well. Where do we put a long explanation on a narrow phone? When several fields fail together, what should still be visible after the focus moves? Those decisions affect someone using a mouse too. Demonstrating the awkward bit in a real form is usually more productive than debating an isolated screenshot.
+I also bring a designer in early. Where does a long explanation go on a narrow phone? What should still be visible when several fields fail at once? Those answers help people using a mouse too.
 
-If you're reviewing a form of your own, try entering a wrong value halfway through and finishing with just the keyboard. Finding out that a field is invalid is only part of the job. The person still has to reach it, correct it and get on with what they came to do.
+So don't stop at “is this field marked invalid?” Ask whether the person can reach it, correct it and get on with what they came to do.

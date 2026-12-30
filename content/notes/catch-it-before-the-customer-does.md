@@ -1,11 +1,12 @@
 ---
 title: What should a no-code builder let you fix in one click?
-subtitle: How I designed configuration checks for the person editing a Journey.
+subtitle: How I designed checks that help the person editing a Journey without getting in their way.
 slug: catch-it-before-the-customer-does
 publishedAt: '2026-11-21'
 author: Adeola Adeyemo
 series: Building Journeys
 tags:
+  - APIs
   - No-Code
   - Product Engineering
   - Data Quality
@@ -17,56 +18,40 @@ imageHeight: 675
 backdropColor: rgba(30, 28, 32, 0.18)
 ---
 
-In epilot's Journey Builder, you can delete a question from a form and leave a rule three steps later still looking for its answer. Both steps can look fine in preview. It's the person who happens to take that particular route through the form who discovers the problem.
+Delete one question, and a rule three steps later is still waiting for the answer. Everything looks fine until a customer happens to take that route.
 
-We already had checks for some of these cases. I worked on bringing them into the builder so the person editing the Journey could fix it there. This changed how I wrote the messages. A rule name means something to me because I've seen the code. Someone at a utility trying to publish a form needs to know which question to open and what they can do when they get there.
+In epilot, energy suppliers build Journeys (step-by-step online services for their customers) in a no-code editor called Journey Builder. I worked on bringing checks into the builder, so the person editing could spot problems like this and fix them there.
 
-## Writing the message helped me design the check
+## Write the message first
 
-I find it easier to design a check once I've written the message I'd want to receive. Here's an example for the deleted question. “The rule on the next step still uses the heating question you removed. Choose another question or remove the rule.” To show anything that useful, the check needs to identify both the missing question and the rule that's still looking for it. The builder also needs somewhere to take the author when they click.
+I find it easier to design a check once I've written the message I would want to receive. For the deleted question: “The rule on the next step still uses the heating question you removed. Choose another question or remove the rule.”
 
-Some of these failures are hard to spot even when you know what you're looking for. A field is still marked as required, but there's no longer a block on the page that can collect it. A condition reads a campaign value that another author deleted. A meter-number field refers to a validation rule that no longer exists. In each case the form can look quite ordinary until somebody takes the particular route that depends on it.
+To say that, the check has to know what is missing and what still depends on it. The builder also needs somewhere to take you when you click. If someone can't tell what to change, a warning just gives them a new thing to worry about.
 
-Our engineering checks already recognised some inconsistent configurations. The useful change was getting that knowledge to the person editing the Journey early enough for them to act. I didn't want to show every internal finding. If an author can't tell what to change and we can't give them somewhere to go, displaying a warning just gives them a new thing to worry about.
+## One check, two doors
 
-People can save a Journey through the editor or through the API. We put the checking logic in a shared package. The builder runs it while you edit, and the API runs it on save. The same missing reference produces the same finding either way. Only the builder has to decide where to take someone when they click it.
+Journeys can be saved in the editor or through our API, the route other software uses. So we wrote each check once and ran it in both places. The same mistake gets the same answer, however it arrives.
 
-## One check that both callers can use
+I care about that kind of decision. A fix that only lives on one screen leaves every other route free to repeat the problem, and the next integration gets the benefit without knowing any of the history.
 
-I wanted a check to take the configuration and the information it depends on, and return a finding without changing either. In simplified form, here's the kind of result a check for a missing rule can produce.
+## What deserves a one-click fix?
 
-```typescript
-// Simplified: one check, shared by Journey Builder and the Journey API
-export const missingValidationRule: Check = (journey, context) =>
-  journey.blocks
-    .filter((block) => block.validationRuleId && !context.rules.has(block.validationRuleId))
-    .map((block) => ({
-      severity: 'warning',
-      target: { blockId: block.id },
-      autoFix: 'remove-validation-rule-reference',
-    }));
-```
+If something points at a rule that no longer exists, we can explain exactly what removing that leftover will change. That's a good candidate for a button.
 
-The block ID is important. It lets the builder take the author straight to the relevant field even if the label has changed. The repair name tells the interface which action it can offer. The API can use the same finding when configuration arrives from an integration. It doesn't need to know anything about the panel, and the panel doesn't have to recreate the rule from an error message.
+If two different routes through a Journey both lead to submit, I can't know which one the author meant to keep. Offering to “fix” that would be a confident way to delete someone's work.
 
-There's a small testing benefit too. I can give the check a Journey with two blocks, one pointing to an existing rule and one pointing to a missing rule. I expect a single finding against the second block. Then I can test what the author sees separately. A wording change in the panel shouldn't require rewriting the check, and a new way to save configuration should get the same answer.
+I ended up separating three questions that looked like one at first:
 
-## Which repairs belong on a button?
+1. Can we detect it?
+2. Do we know enough to fix it?
+3. Is it serious enough to stop someone saving?
 
-If a block still holds a reference to a validation rule that no longer exists, we can explain precisely what removing the dead reference will change. That's a reasonable candidate for a one-click repair. If two possible routes lead to a submit button, I can't tell which route the author intended to keep. Offering to repair that would be a fairly confident way to delete somebody's work!
+## When we went too far
 
-I ended up separating three decisions that had looked like one in the first design. Can we detect the issue? Do we know enough to fix it? Is it serious enough to interrupt a save? Each needs its own answer. Even for a mechanical repair I want the author to choose it and see what changed.
+We first treated those two submit routes as a reason to block saving. A customer trying to edit an existing Journey ran into it. They had a working Journey and a perfectly good reason to save an unrelated change. We changed the block to a warning.
 
-One subtlety about repairing a missing validation rule is what the repair actually achieves. Removing an obsolete reference makes the configuration consistent. It doesn't magically put back the supplier's old meter-number format. If this field still needs that restriction, the author needs to select a replacement rule. I'd want the preview of the repair to say that in the same terms we use in the field editor. Otherwise a reassuring green panel could leave the author with the wrong idea about what's now being checked.
+Another check turned out to be mostly noise. Colleagues who work directly with customers told us, and we removed it. The code did exactly what we asked. Knowing about the issue just didn't help anyone do anything.
 
-For the same reason, I'd re-run the shared checks on the result before calling a repair complete. A block can be involved in more than one finding. Fixing one reference shouldn't clear the others just because all their messages happen to be attached to the same field.
+So now, before proposing a check, I write three lines. What happens to the customer if the author leaves this alone? What can we safely change for them? Can they still save their work?
 
-## A warning that went too far
-
-We originally treated a route that could reach more than one submit button as a reason to block saving. A customer trying to edit an existing Journey ran into it. Our check had found something worth looking at, but the author still had a working flow and a perfectly good reason to save an unrelated change. We changed the check to a warning.
-
-I think about that case whenever someone proposes tightening validation on existing content. I'd want to open an older Journey, change nothing except the wording on one field and try saving. If the new validator refuses, have we identified something that really makes the Journey unusable? Can the author see the problem and resolve it from this screen? And what will happen to the unrelated work they were trying to do?
-
-One other check brought in more noise than help. Colleagues who worked directly with customers told us about it and we removed it. The code had been detecting exactly what we'd asked it to detect. The trouble was that knowing about it didn't give the person editing the form anything useful to do.
-
-These days I write three lines when proposing a check. What will the customer experience if the author leaves this alone? Which edit can we make safely on their behalf? Can they still save their work? For the two-submit-button case my answers are different on each line. I wish I'd written them out the first time.
+I wish I had written them out the first time.
